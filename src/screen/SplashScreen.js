@@ -11,9 +11,9 @@ const SplashScreen = () => {
 
   useEffect(() => {
     HandleLogin();
-  }, []);
+  }, [navigation]);
 
-  //   Hnadle Login
+  //   Handle Login
   const HandleLogin = () => {
     const timer = setTimeout(() => {
         navigation.navigate(AppRouts.login);
@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   },
   textstyle: {
     fontFamily: 'Roboto-Bold',
-    fontSize: 24,
+    fontSize: 20,
     color: AppColors.white,
   },
   textbackground: {

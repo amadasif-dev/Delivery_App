@@ -16,6 +16,15 @@ const AppStrings = {
   lastName: 'Lastname',
   enterEmailAddress: 'Enter Email address',
   resetPasswordTitle: 'We Sent you an Email to reset your password.',
-  deliveryApp:"Delivery App"
+  deliveryApp: 'Delivery App',
+  totalStock: 'Total',
+  availableStock: 'Available',
+  remainingStock: 'Remaining',
+  retailerLedt: 'Left',
+  retalierVisited: 'Visited',
+  stockIn: 'IN',
+  stockOut: 'OUT',
+  retailer: 'Retailer',
+  stock: 'Stock',
 };
 export default AppStrings;

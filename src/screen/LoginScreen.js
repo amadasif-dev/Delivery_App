@@ -14,10 +14,20 @@ import {loginValidationSchema} from '../validation/validation';
 import InputTextComponents from '../components/TextInputComponent';
 import {ButtonTypes} from '../components/ButtonComponent';
 import AppColors from '../theme/AppColors';
+import {useNavigation} from '@react-navigation/native';
+import AppRouts from '../constants/AppRouts';
 
 const LoginScreen = () => {
+  const navigation = useNavigation();
   const [error, setError] = useState(null);
 
+  const handleLogin = () => {
+    try {
+      navigation.navigate(AppRouts.dashboard)
+    } catch (error) {
+      setError('Incorrect Email & Password');
+    }
+  };
   return (
     <ScrollView
       style={{
@@ -26,9 +36,10 @@ const LoginScreen = () => {
       }}>
       <View style={styles.body}>
         <Image source={AppImages.imgDelivery} style={styles.imgStyle} />
-        <View
-          style={styles.textbackground}>
-          <Text style={[styles.textstyle,{fontSize:19,fontWeight:"800"}]}>{AppStrings.deliveryApp}</Text>
+        <View style={styles.textbackground}>
+          <Text style={[styles.textstyle, {fontSize: 19, fontWeight: '800'}]}>
+            {AppStrings.deliveryApp}
+          </Text>
         </View>
       </View>
       <View
@@ -45,13 +56,11 @@ const LoginScreen = () => {
           initialValues={{
             email: 'test@gmail.com',
             password: 'Admin123@',
-            displayName: 'Test Case',
-            lastName: 'Case 1',
           }}
           onSubmit={values => {
             console.log(values);
             const {email, password} = values;
-            handleSignup(email, password);
+            handleLogin(email, password);
           }}
           validationSchema={loginValidationSchema}>
           {({
@@ -95,7 +104,7 @@ const LoginScreen = () => {
                   style={styles.btnStyle}
                   text={AppStrings.login}
                   btnLabelStyle={styles.btnText}
-                  //   onPress={handleSubmit}
+                  onPress={handleSubmit}
                 />
                 {error && <Text style={styles.errorText}>{error}</Text>}
               </View>
@@ -117,7 +126,7 @@ const LoginScreen = () => {
                 fontWeight: '400',
                 letterSpacing: -0.4,
                 fontSize: 12,
-              }, 
+              },
             ]}>
             {AppStrings.forgotPassword}
           </Text>
@@ -160,7 +169,7 @@ const styles = StyleSheet.create({
     marginTop: 32,
     marginHorizontal: 24,
     backgroundColor: AppColor.white,
-    borderRadius:15
+    borderRadius: 15,
   },
   btnStyle: {
     width: 340,
@@ -170,11 +179,11 @@ const styles = StyleSheet.create({
     borderRadius: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: AppColors.black,
-    shadowOffset: {width: 2, height: 3},
-    shadowOpacity: 0.5,
-    shadowRadius: 2.5,
-    elevation: 3,
+    shadowColor: AppColors.whiteTwo,
+    shadowOffset: {width: 3, height: 1},
+    shadowOpacity: 3,
+    shadowRadius: 4,
+    elevation: 5,
   },
   btnTypes: {
     width: 340,
@@ -187,10 +196,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 55,
   },
   errorText: {
-    color: AppColors.white,
+    color: AppColor.red,
   },
   errorText: {
-    color: AppColors.white,
+    color: AppColor.red,
     fontFamily: 'Roboto-Light',
     fontWeight: '400',
     paddingHorizontal: 25,
@@ -199,7 +208,7 @@ const styles = StyleSheet.create({
   body: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: 100,
+    paddingTop: 50,
   },
 
   imgStyle: {
@@ -213,7 +222,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     borderRadius: 15,
     marginTop: 15,
-    shadowColor: AppColors.white,
+    shadowColor: AppColors.whiteTwo,
     shadowOffset: {width: 5, height: 5},
     shadowOpacity: 1,
     shadowRadius: 3,

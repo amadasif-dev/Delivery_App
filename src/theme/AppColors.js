@@ -3,6 +3,7 @@ const AppColors = {
   black: '#120B28',
   white: '#FFFFFF',
   gray: '#828282',
+  red: '#C33764',
   darkPurple: '#5F35D4',
   backColor: 'rgba(139, 101, 250, 0.9)',
   lightPurple: '#DAD1F2',
@@ -15,9 +16,9 @@ const AppColors = {
   gradient5: ' rgba(95, 53, 212, 0.16)',
   purple: 'rgba(128, 85, 243, 1)',
   hrLineColor: '#E2D1FC',
-  cardColor:'rgba(141, 100, 255, 0.5)',
-  backgroundColor:'rgba(252, 248, 248, 1)',
-  boxColor:'rgba(0, 0, 0, 0.03)',
-  textbox:"#AF94F9"
+  cardColor: 'rgba(141, 100, 255, 0.5)',
+  backgroundColor: 'rgba(252, 248, 248, 1)',
+  boxColor: 'rgba(0, 0, 0, 0.03)',
+  textbox: '#AF94F9',
 };
 export default AppColors;
