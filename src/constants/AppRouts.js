@@ -6,5 +6,6 @@ const AppRouts = {
   setting: 'Setting',
   logout: 'Logout',
   sidebar: 'SideBar',
+  retailerList:"RetailerList"
 };
 export default AppRouts;

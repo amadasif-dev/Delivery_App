@@ -1,69 +1,58 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, ScrollView} from 'react-native';
 import React from 'react';
 import AppColors from '../../theme/AppColors';
 import AppStrings from '../../constants/AppStrings';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import AppIcons from '../../constants/AppIcons';
+import CardComponent from '../../components/CardComponent';
+import {useNavigation} from '@react-navigation/native';
+import AppRouts from '../../constants/AppRouts';
 
 const DashboardScreen = () => {
+  const navigation = useNavigation();
   return (
-    <View style={styles.containe}>
+    <ScrollView style={styles.containe}>
+      <View style={{right: '20%', paddingTop: 15}}>
+        <AppIcons.icPBL height={50} withd={30} />
+      </View>
       <View style={styles.body}>
         <Text style={styles.textStyle}>EMP ID: 1223</Text>
         <Text style={[styles.textStyle, {marginLeft: 18}]}>TIME:00:00</Text>
       </View>
       {/* Retailer */}
-      <TouchableOpacity style={styles.cardContainer}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: 10,
-          }}>
-          <View style={{paddingHorizontal: 20}}>
-            <AppIcons.icRetailer />
-          </View>
-          <Text
-            style={{fontSize: 20, fontWeight: '800', color: AppColors.black}}>
-            {AppStrings.retailer}
-          </Text>
-        </View>
-        <View>
+      <CardComponent
+        cardContainerStyle={styles.cardContainerStyle}
+        icon={AppIcons.icRetailer}
+        title={AppStrings.retailer}
+        cardBodySubtitleStyle={styles.cardBody}
+        total={AppStrings.totalStock}
+        subTitle={AppStrings.retalierVisited}
+        visited={AppStrings.retailerLedt}
+        textStyle={styles.textStyle}
+        count1={100}
+        count2={75}
+        count3={25}
+        numStyle={styles.numStyle}
+        text={'See Detalis'}
+        onPress={() => navigation.navigate(AppRouts.retailerList)}
+      />
 
-        </View>
-
-        <View style={styles.horizontalLine} />
-        <View style={styles.cardBody}>
-          <Text style={[styles.textStyle, {left: 15}]}>
-            {AppStrings.totalStock}
-          </Text>
-          <View style={styles.verticalLine} />
-          <Text style={styles.textStyle}>{AppStrings.retailerLedt}</Text>
-          <View style={styles.verticalLine} />
-          <Text style={[styles.textStyle, {right: 15}]}>
-            {AppStrings.retalierVisited}
-          </Text>
-        </View>
-        <View style={styles.horizontalLine} />
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-around',
-          }}>
-          <Text style={[styles.numStyle, {left: 19, color: AppColors.black}]}>
-            100
-          </Text>
-          <View style={[styles.verticalLine, {right: 11}]} />
-          <Text style={[styles.numStyle, {right: 5, color: AppColors.black}]}>
-            75
-          </Text>
-          <View style={[styles.verticalLine, {right: 18}]} />
-          <Text style={[styles.numStyle, {right: 17, color: AppColors.black}]}>
-            35
-          </Text>
-        </View>
-      </TouchableOpacity>
-    </View>
+      <View style={{marginTop: 24}}>
+        <CardComponent
+          cardContainerStyle={styles.cardContainerStyle}
+          icon={AppIcons.icStock}
+          title={AppStrings.stock}
+          cardBodySubtitleStyle={styles.cardBody}
+          total={AppStrings.totalStock}
+          visited={'Left'}
+          subTitle={'Delivered'}
+          textStyle={styles.textStyle}
+          count1={100}
+          count2={75}
+          count3={35}
+          numStyle={styles.numStyle}
+        />
+      </View>
+    </ScrollView>
   );
 };
 
@@ -94,7 +83,7 @@ const styles = StyleSheet.create({
     color: AppColors.black,
     // textDecorationLine: 'underline',
   },
-  cardContainer: {
+  cardContainerStyle: {
     backgroundColor: AppColors.backgroundColor,
     borderRadius: 10,
     marginRight: 24,
@@ -112,19 +101,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
 
-  verticalLine: {
-    width: 1,
-    backgroundColor: AppColors.black,
-    marginHorizontal: 10,
-    height: '100%',
-  },
-  horizontalLine: {
-    height: 1,
-    backgroundColor: AppColors.black,
-    marginVertical: 5,
-    marginRight: 24,
-    marginLeft: 24,
-  },
+  // verticalLine: {
+  //   width: 1,
+  //   backgroundColor: AppColors.black,
+  //   marginHorizontal: 10,
+  //   height: '100%',
+  // },
+  // horizontalLine: {
+  //   height: 1,
+  //   backgroundColor: AppColors.black,
+  //   marginVertical: 5,
+  //   marginRight: 24,
+  //   marginLeft: 24,
+  // },
   centeredTextContainer: {
     alignItems: 'center',
     justifyContent: 'space-around',
@@ -135,5 +124,6 @@ const styles = StyleSheet.create({
   numStyle: {
     fontSize: 25,
     marginRight: 20,
+    color: AppColors.black,
   },
 });
