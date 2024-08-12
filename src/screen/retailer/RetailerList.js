@@ -2,7 +2,9 @@ import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
 import React from 'react';
 import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
-import BackButtonScreenComponent from '../../components/BackButtonComponents';
+import {useNavigation} from '@react-navigation/native';
+import AppRouts from '../../constants/AppRouts';
+import {toGammaSpace} from 'react-native-reanimated/lib/typescript/Colors';
 
 const data = [
   {
@@ -32,39 +34,40 @@ const data = [
   },
 ];
 
-// const renderItems = ({item}) => {
-//   return (
-//     <View style={styles.card}>
-//       <TouchableOpacity
-//         style={styles.cardHeader}>
-//         <Text style={styles.cardText}>{item.}</Text>
-//       </TouchableOpacity>
-//     </View>
-//   );
-// };
 const RetailerList = () => {
+  const navigation = useNavigation();
+
+  const handleRetailerDetails = () => {
+    try {
+      navigation.navigate(AppRouts.retailerDetails);
+    } catch (error) {}
+  };
+
+  const renderItems = ({item}) => {
+    return (
+      <TouchableOpacity
+        style={styles.bodyContainer}
+        onPress={handleRetailerDetails}>
+        <View style={{flexDirection:"row"}}>
+          <AppIcons.icMan width={24} height={24} />
+          <Text style={[styles.cardText]}>{item.name}</Text>
+        </View>
+        <Text
+          style={[
+            styles.cardText,
+            {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
+          ]}>
+          {item.address}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
   return (
     <View style={styles.container}>
-      <View
-        style={{paddingTop: 15, flexDirection: 'row', paddingHorizontal: 24}}>
-        <BackButtonScreenComponent />
-        <AppIcons.icPBL height={50} withd={30} />
-      </View>
       <View style={{paddingTop: 15}}>
         <FlatList
           data={data}
-          renderItem={({item}) => (
-            <TouchableOpacity style={styles.bodyContainer}>
-              <Text style={[styles.cardText]}>{item.name}</Text>
-              <Text
-                style={[
-                  styles.cardText,
-                  {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
-                ]}>
-                {item.address}
-              </Text>
-            </TouchableOpacity>
-          )}
+          renderItem={renderItems}
           keyExtractor={item => item.id.toString()}
           showsHorizontalScrollIndicator={false}
         />
@@ -77,26 +80,28 @@ export default RetailerList;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.primary,
+    backgroundColor: AppColors.whiteTwo,
   },
 
   cardText: {
     color: AppColors.black,
     fontSize: 20,
     fontWeight: '800',
+    paddingHorizontal: 10,
+    marginBottom: 5,
   },
   bodyContainer: {
-    backgroundColor: AppColors.white,
+    // backgroundColor: AppColors.white,
     marginHorizontal: 24,
     marginVertical: 8,
-    borderRadius: 8,
+    borderRadius: 5,
     paddingVertical: 20,
     paddingHorizontal: 20,
     paddingRight: 24,
-    shadowColor: AppColors.whiteTwo,
+    shadowColor: AppColors.black,
     shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    shadowOpacity: 0.5,
+    // shadowRadius: 3.84,
+    elevation: 3,
   },
 });

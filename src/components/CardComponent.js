@@ -1,6 +1,5 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
-import AppStrings from '../constants/AppStrings';
 import AppColors from '../theme/AppColors';
 
 const CardComponent = props => {
@@ -28,54 +27,77 @@ const CardComponent = props => {
         styles.cardContainer,
         cardContainerStyle && {...cardContainerStyle},
       ]}>
-      <View style={[styles.cardBodyTitle, cardBodyTitle & {...cardBodyTitle}]}>
-        <View style={{paddingHorizontal: 20}}>
-          {/* <AppIcons.icRetailer /> */}
-          {icon && <props.icon />}
-        </View>
+      <View style={[styles.cardBodyTitle, cardBodyTitle && {...cardBodyTitle}]}>
+        <View style={{paddingHorizontal: 10}}>{icon && <props.icon />}</View>
+
         <Text style={{fontSize: 20, fontWeight: '800', color: AppColors.black}}>
           {title}
         </Text>
-      </View>
-      <View></View>
 
+        <View
+          style={{
+            paddingHorizontal: '33%',
+          }}>
+          <Text style={[textStyle, {...textStyle}]}>{text}</Text>
+        </View>
+      </View>
       <View style={styles.horizontalLine} />
+
       <View
         style={[
           styles.cardBodySubtitleStyle,
           cardBodySubtitleStyle && {...cardBodySubtitleStyle},
         ]}>
-        <Text style={[styles.textStyle, textStyle, {left: 15, ...textStyle}]}>
+        <Text
+          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
           {total}
         </Text>
         <View style={styles.verticalLine} />
-        <Text style={[styles.textStyle, textStyle && {...textStyle}]}>
+        <Text
+          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
           {subTitle}
         </Text>
         <View style={styles.verticalLine} />
-        <Text style={[styles.textStyle, textStyle, {right: 20, ...textStyle}]}>
+        <Text
+          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
           {visited}
         </Text>
       </View>
       <View style={styles.horizontalLine} />
+
       <View
         style={{
           flexDirection: 'row',
           justifyContent: 'space-around',
+          alignItems: 'center',
         }}>
-        <Text style={[styles.numStyle, numStyle, {left: 19, ...numStyle}]}>
+        <Text
+          style={[
+            styles.numStyle,
+            numStyle,
+            {flex: 1, textAlign: 'center', left: 10},
+          ]}>
           {count1}
         </Text>
-        <View style={[styles.verticalLine, {right: 12}]} />
-        <Text style={[styles.numStyle, numStyle, {right: 5, ...numStyle}]}>
+        <View style={[styles.verticalLine]} />
+        <Text
+          style={[
+            styles.numStyle,
+            numStyle,
+            {flex: 1, textAlign: 'center', left: 10},
+          ]}>
           {count2}
         </Text>
-        <View style={[styles.verticalLine, {right: 18}]} />
-        <Text style={[styles.numStyle, numStyle, {right: 17, ...numStyle}]}>
+        <View style={[styles.verticalLine]} />
+        <Text
+          style={[
+            styles.numStyle,
+            numStyle,
+            {flex: 1, textAlign: 'center', left: 10},
+          ]}>
           {count3}
         </Text>
       </View>
-      <Text >{text}</Text>
     </TouchableOpacity>
   );
 };
@@ -83,6 +105,18 @@ const CardComponent = props => {
 export default CardComponent;
 
 const styles = StyleSheet.create({
+  cardContainer: {
+    backgroundColor: AppColors.white,
+    marginVertical: 10,
+    borderRadius: 8,
+    paddingVertical: 20,
+    paddingHorizontal: 10,
+    elevation: 3,
+    shadowColor: AppColors.white,
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.8,
+    shadowRadius: 2,
+  },
   cardBodyTitle: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -91,14 +125,24 @@ const styles = StyleSheet.create({
   verticalLine: {
     width: 1,
     backgroundColor: AppColors.black,
-    marginHorizontal: 10,
     height: '100%',
   },
   horizontalLine: {
-    height: 1,
+    height: 2,
     backgroundColor: AppColors.black,
     marginVertical: 5,
-    marginRight: 24,
-    marginLeft: 24,
+  },
+  cardBodySubtitleStyle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+  },
+  textStyle: {
+    fontSize: 16,
+    color: AppColors.black,
+  },
+  numStyle: {
+    fontSize: 16,
+    color: AppColors.black,
   },
 });

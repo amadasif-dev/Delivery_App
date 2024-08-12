@@ -6,6 +6,8 @@ const AppRouts = {
   setting: 'Setting',
   logout: 'Logout',
   sidebar: 'SideBar',
-  retailerList:"RetailerList"
+  retailerList: 'RetailerList',
+  retailerDetails: 'RetailerDetails',
+  salesOrderList: 'salesOrderList',
 };
 export default AppRouts;

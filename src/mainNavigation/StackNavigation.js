@@ -6,6 +6,9 @@ import DrawerNavigation from './DrawerNavigation';
 import SplashScreen from '../screen/SplashScreen';
 import LoginScreen from '../screen/LoginScreen';
 import RetailerList from '../screen/retailer/RetailerList';
+import RetailerDetails from '../screen/retailer/RetailerDetails';
+import BackButtonScreenComponent from '../components/BackButtonComponents';
+import SalesOrderList from '../screen/retailer/SalesOrderList';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,8 +21,62 @@ const StackNavigation = () => {
       initialRouteName={AppRouts.splash}>
       <Stack.Screen name={AppRouts.splash} component={SplashScreen} />
       <Stack.Screen name={AppRouts.login} component={LoginScreen} />
-      <Stack.Screen name={AppRouts.dashboard} component={DrawerNavigation} />
-      <Stack.Screen name={AppRouts.retailerList} component={RetailerList} />
+      <Stack.Screen
+        name={AppRouts.dashboard}
+        component={DrawerNavigation}
+        options={{
+          headerShown: true,
+          title: 'Dashboard',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: false,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={AppRouts.retailerList}
+        component={RetailerList}
+        options={{
+          headerShown: true,
+          title: 'Retailer List',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={AppRouts.retailerDetails}
+        component={RetailerDetails}
+        options={{
+          headerShown: true,
+          title: 'Retailer Dtails',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={AppRouts.salesOrderList}
+        component={SalesOrderList}
+        options={{
+          headerShown: true,
+          title: 'Sales Order',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
     </Stack.Navigator>
   );
 };

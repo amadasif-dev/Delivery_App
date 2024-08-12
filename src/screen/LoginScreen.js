@@ -23,127 +23,97 @@ const LoginScreen = () => {
 
   const handleLogin = () => {
     try {
-      navigation.navigate(AppRouts.dashboard)
+      navigation.navigate(AppRouts.dashboard);
     } catch (error) {
       setError('Incorrect Email & Password');
     }
   };
   return (
-    <ScrollView
-      style={{
-        backgroundColor: AppColors.primary,
-        flex: 1,
-      }}>
+    <ScrollView style={styles.container}>
       <View style={styles.body}>
         <Image source={AppImages.imgDelivery} style={styles.imgStyle} />
-        <View style={styles.textbackground}>
-          <Text style={[styles.textstyle, {fontSize: 19, fontWeight: '800'}]}>
-            {AppStrings.deliveryApp}
-          </Text>
-        </View>
       </View>
       <View
         style={{
-          paddingTop: 40,
+          paddingTop: 50,
           paddingHorizontal: 24,
         }}>
-        <Text style={[styles.textstyle, {fontWeight: '800'}]}>
+        <Text style={[styles.textStyle, {fontWeight: '800', fontSize: 24}]}>
           {AppStrings.signin}
         </Text>
       </View>
-      <View>
-        <Formik
-          initialValues={{
-            email: 'test@gmail.com',
-            password: 'Admin123@',
-          }}
-          onSubmit={values => {
-            console.log(values);
-            const {email, password} = values;
-            handleLogin(email, password);
-          }}
-          validationSchema={loginValidationSchema}>
-          {({
-            handleChange,
-            handleBlur,
-            handleSubmit,
-            values,
-            errors,
-            touched,
-          }) => (
-            <>
-              <View style={[styles.container, {marginTop: 16}]}>
-                <InputTextComponents
-                  style={styles.emailText}
-                  placeholder={AppStrings.emailAddress}
-                  keyboardType={'email-address'}
-                  secureTextEntry={false}
-                  onChangeText={handleChange('email')}
-                  onBlur={handleBlur('email')}
-                  value={values.email}
-                />
-              </View>
-              {errors.email && touched.email && (
-                <Text style={styles.errorText}>{errors.email}</Text>
-              )}
-              <View style={[styles.container, {marginTop: 16}]}>
-                <InputTextComponents
-                  style={styles.emailText}
-                  placeholder={AppStrings.password}
-                  secureTextEntry={true}
-                  onChangeText={handleChange('password')}
-                  onBlur={handleBlur('password')}
-                  value={values.password}
-                />
-              </View>
-              {errors.password && touched.password && (
-                <Text style={styles.errorText}>{errors.password}</Text>
-              )}
-              <View style={{marginTop: 40}}>
-                <ButtonTypes
-                  style={styles.btnStyle}
-                  text={AppStrings.login}
-                  btnLabelStyle={styles.btnText}
-                  onPress={handleSubmit}
-                />
-                {error && <Text style={styles.errorText}>{error}</Text>}
-              </View>
-            </>
-          )}
-        </Formik>
-        <View
-          style={{
-            paddingHorizontal: 25,
-            paddingTop: 20,
-            flexDirection: 'row',
-          }}>
-          <Text
-            style={[
-              {
-                fontSize: 12,
-                color: AppColors.white,
-                fontFamily: 'Roboto-Light',
-                fontWeight: '400',
-                letterSpacing: -0.4,
-                fontSize: 12,
-              },
-            ]}>
-            {AppStrings.forgotPassword}
-          </Text>
-          <TouchableOpacity>
-            <Text
-              style={{
-                fontFamily: 'Roboto-Bold',
-                fontWeight: '400',
-                letterSpacing: -0.4,
-                fontSize: 12,
-                color: AppColors.white,
-              }}>
-              {AppStrings.reset}
-            </Text>
-          </TouchableOpacity>
-        </View>
+
+      <Formik
+        initialValues={{
+          email: 'test@gmail.com',
+          password: 'Admin123@',
+        }}
+        onSubmit={values => {
+          console.log(values);
+          const {email, password} = values;
+          handleLogin(email, password);
+        }}
+        validationSchema={loginValidationSchema}>
+        {({
+          handleChange,
+          handleBlur,
+          handleSubmit,
+          values,
+          errors,
+          touched,
+        }) => (
+          <>
+            <View style={styles.emailBoxStyle}>
+              <InputTextComponents
+                style={styles.emailText}
+                placeholder={AppStrings.emailAddress}
+                keyboardType={'email-address'}
+                secureTextEntry={false}
+                onChangeText={handleChange('email')}
+                onBlur={handleBlur('email')}
+                value={values.email}
+              />
+            </View>
+            {errors.email && touched.email && (
+              <Text style={styles.errorText}>{errors.email}</Text>
+            )}
+            <View style={styles.emailBoxStyle}>
+              <InputTextComponents
+                style={styles.emailText}
+                placeholder={AppStrings.password}
+                secureTextEntry={true}
+                onChangeText={handleChange('password')}
+                onBlur={handleBlur('password')}
+                value={values.password}
+              />
+            </View>
+            {errors.password && touched.password && (
+              <Text style={styles.errorText}>{errors.password}</Text>
+            )}
+            <View style={{marginTop: 40}}>
+              <ButtonTypes
+                style={styles.btnStyle}
+                text={AppStrings.login}
+                btnLabelStyle={styles.btnText}
+                onPress={handleSubmit}
+              />
+              {error && <Text style={styles.errorText}>{error}</Text>}
+            </View>
+          </>
+        )}
+      </Formik>
+      <View
+        style={{
+          paddingHorizontal: 25,
+          paddingTop: 20,
+          flexDirection: 'row',
+        }}>
+        <Text style={[styles.textStyle]}>{AppStrings.forgotPassword}</Text>
+        <TouchableOpacity>
+          <Text style={styles.textStyle}>{AppStrings.reset}</Text>
+        </TouchableOpacity>
       </View>
+
       {/* <LoaderComponent isLoading={loader} color={AppColor.primary} size={45} /> */}
     </ScrollView>
   );
@@ -152,10 +122,9 @@ const LoginScreen = () => {
 export default LoginScreen;
 
 const styles = StyleSheet.create({
-  textstyle: {
-    fontFamily: 'Roboto-Bold',
-    fontSize: 24,
-    color: AppColors.white,
+  container: {
+    backgroundColor: AppColors.whiteTwo,
+    flex: 1,
   },
   emailText: {
     fontFamily: 'Roboto-Light',
@@ -165,35 +134,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     color: AppColors.black,
   },
-  container: {
-    marginTop: 32,
-    marginHorizontal: 24,
-    backgroundColor: AppColor.white,
-    borderRadius: 15,
-  },
+
   btnStyle: {
-    width: 340,
+    width: 300,
     paddingVertical: 15,
-    backgroundColor: AppColors.primary,
+    backgroundColor: '#225e6e',
     marginTop: 16,
-    borderRadius: 100,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: AppColors.whiteTwo,
-    shadowOffset: {width: 3, height: 1},
-    shadowOpacity: 3,
-    shadowRadius: 4,
-    elevation: 5,
+    shadowColor: AppColor.black,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 6,
   },
-  btnTypes: {
-    width: 340,
-    paddingVertical: 15,
-    backgroundColor: AppColors.cardColor,
-    marginTop: 16,
-    borderRadius: 100,
-  },
+
   btnText: {
-    paddingHorizontal: 55,
+    // paddingHorizontal: 55,
+    color: AppColor.white,
+    fontSize: 15,
+    fontWeight: '700',
   },
   errorText: {
     color: AppColor.red,
@@ -216,16 +176,24 @@ const styles = StyleSheet.create({
     height: 155,
   },
 
-  textbackground: {
-    backgroundColor: AppColors.primary,
-    paddingHorizontal: 130,
-    paddingVertical: 20,
-    borderRadius: 15,
+  textStyle: {
+    fontSize: 12,
+    color: AppColors.black,
+    fontFamily: 'Roboto-Light',
+    fontWeight: '400',
+    letterSpacing: -0.4,
+    fontSize: 15,
+  },
+  emailBoxStyle: {
+    backgroundColor: ' #c2c0c0',
+    borderRadius: 5,
+    marginRight: 24,
+    marginLeft: 24,
     marginTop: 15,
-    shadowColor: AppColors.whiteTwo,
-    shadowOffset: {width: 5, height: 5},
-    shadowOpacity: 1,
-    shadowRadius: 3,
-    elevation: 5,
+    shadowColor: '#225e6e',
+    shadowOpacity: 0.1,
+    shadowRadius: 0.5,
+    shadowOffset: {width: 0, height: 1},
+    elevation: 0.5,
   },
 });
