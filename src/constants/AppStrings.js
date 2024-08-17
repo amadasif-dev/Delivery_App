@@ -23,5 +23,7 @@ const AppStrings = {
   stockOut: 'OUT',
   retailer: 'Retailer',
   stock: 'Stock',
+  save: 'Save',
+  EnterYourName: 'Enter Your Name',
 };
 export default AppStrings;

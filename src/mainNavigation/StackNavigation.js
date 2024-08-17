@@ -9,6 +9,8 @@ import RetailerList from '../screen/retailer/RetailerList';
 import RetailerDetails from '../screen/retailer/RetailerDetails';
 import BackButtonScreenComponent from '../components/BackButtonComponents';
 import SalesOrderList from '../screen/retailer/SalesOrderList';
+import AddUsers from '../screen/AddUsers/AddUsers';
+import UserList from '../screen/AddUsers/UsersList';
 
 const Stack = createNativeStackNavigator();
 
@@ -69,6 +71,34 @@ const StackNavigation = () => {
         options={{
           headerShown: true,
           title: 'Sales Order',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={AppRouts.addUsersScreen}
+        component={AddUsers}
+        options={{
+          headerShown: true,
+          title: 'Add User',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={'UserList'}
+        component={UserList}
+        options={{
+          headerShown: true,
+          title: 'User List',
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 25,

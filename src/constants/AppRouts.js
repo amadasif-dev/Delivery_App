@@ -8,6 +8,7 @@ const AppRouts = {
   sidebar: 'SideBar',
   retailerList: 'RetailerList',
   retailerDetails: 'RetailerDetails',
-  salesOrderList: 'salesOrderList',
+  salesOrderList: 'SalesOrderList',
+  addUsersScreen: 'AddUsersScreen',
 };
 export default AppRouts;

@@ -7,6 +7,8 @@ import icDate from '../assets/icons/icdate.svg';
 import icTotal from '../assets/icons/icTotal.svg';
 import icOrder from '../assets/icons/icOrder.svg';
 import icMan from '../assets/icons/icMan.svg';
+import icAddItems from '../assets/icons/icAddItem.svg';
+import icAddUsers from '../assets/icons/icAddUser.svg';
 
 const AppIcons = {
   icRetailer,
@@ -18,5 +20,7 @@ const AppIcons = {
   icTotal,
   icPrice,
   icMan,
+  icAddItems,
+  icAddUsers,
 };
 export default AppIcons;
