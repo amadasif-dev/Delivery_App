@@ -1,35 +1,19 @@
-import {
-  Alert,
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import React, {useEffect, useState} from 'react';
-import CreateDB from '../../database/tables/CreateDB';
+import {Alert, StyleSheet, View} from 'react-native';
+import React, {useState} from 'react';
 import InputTextComponents from '../../components/TextInputComponent';
 import {ButtonTypes} from '../../components/ButtonComponent';
 import AppStrings from '../../constants/AppStrings';
 import AppColors from '../../theme/AppColors';
-import {useDispatch, useSelector} from 'react-redux';
-import {
-  addUserToDB,
-  fetchUsersFromDB,
-} from '../../redux/userActionForDB/AddUsersDB';
+import {useDispatch} from 'react-redux';
+import {addUserToDB} from '../../redux/userActionForDB/AddUsersDB';
 import {useNavigation} from '@react-navigation/native';
 
 const AddUsers = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
- 
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-
-//   useEffect(() => {
-//     dispatch(fetchUsersFromDB());
-//   }, [dispatch]);
 
   const HandleDBAddUser = () => {
     if (name && email) {
@@ -42,8 +26,8 @@ const AddUsers = () => {
         [
           {
             text: 'Ok',
+            onPress: navigation.navigate('UserList'),
           },
-          navigation.navigate('UserList'),
         ],
         {cancelable: false},
       );
@@ -52,24 +36,6 @@ const AddUsers = () => {
     }
   };
 
-//   const renderUserItem = ({item}) => (
-//     <View style={styles.userContainer}>
-//       <Text style={styles.userName}>{item.name}</Text>
-//       <Text style={styles.userEmail}>{item.email}</Text>
-//       <View style={styles.userActions}>
-//         <TouchableOpacity
-//         // onPress={() => handleEditUser(item)}
-//         >
-//           <Text style={styles.editButton}>Edit</Text>
-//         </TouchableOpacity>
-//         <TouchableOpacity
-//         // onPress={() => handleDeleteUser(item.id)}
-//         >
-//           <Text style={styles.deleteButton}>Delete</Text>
-//         </TouchableOpacity>
-//       </View>
-//     </View>
-//   );
   return (
     <View style={styles.container}>
       <View style={styles.emailBoxStyle}>
@@ -101,14 +67,6 @@ const AddUsers = () => {
           onPress={HandleDBAddUser}
         />
       </View>
-      {/* <View>
-        <FlatList
-          data={users}
-          keyExtractor={item => item.id}
-          renderItem={renderUserItem}
-          contentContainerStyle={styles.list}
-        />
-      </View> */}
     </View>
   );
 };

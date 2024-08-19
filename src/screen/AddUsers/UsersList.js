@@ -13,38 +13,48 @@ import {ButtonTypes} from '../../components/ButtonComponent';
 import AppColors from '../../theme/AppColors';
 import AppStrings from '../../constants/AppStrings';
 import {
+  deleteUserFromDB,
   fetchUsersFromDB,
   updateUserInDB,
 } from '../../redux/userActionForDB/AddUsersDB';
+import LoaderComponent from '../../components/LoaderComponent';
 
 const UserList = () => {
   const dispatch = useDispatch();
-  const users = useSelector(state => state.userReducer.users);
+  const {users, loading, updateLoading} = useSelector(
+    state => state.userReducer,
+  );
   const [editingUser, setEditingUser] = useState(null);
   const [newName, setNewName] = useState('');
   const [newEmail, setNewEmail] = useState('');
 
   useEffect(() => {
-    dispatch(fetchUsersFromDB());
-  }, [dispatch]);
+    fetchUsers();
+  }, []);
 
-  //   const handleDeleteUser = userId => {
-  //     Alert.alert(
-  //       'Delete User',
-  //       'Are you sure you want to delete this user?',
-  //       [
-  //         {
-  //           text: 'Cancel',
-  //           style: 'cancel',
-  //         },
-  //         {
-  //           text: 'Delete',
-  //           onPress: () => dispatch(deleteUserFromDB(userId)),
-  //         },
-  //       ],
-  //       {cancelable: false},
-  //     );
-  //   };
+  const fetchUsers = () => {
+    dispatch(fetchUsersFromDB());
+  };
+
+  const handleDeleteUser = user_id => {
+    console.log(user_id);
+    dispatch(deleteUserFromDB(user_id));
+    Alert.alert(
+      'Delete User',
+      'Are you sure you want to delete this user?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          onPress: () => fetchUsers(),
+        },
+      ],
+      {cancelable: false},
+    );
+  };
 
   const handleEditUser = user => {
     setEditingUser(user);
@@ -57,13 +67,29 @@ const UserList = () => {
       Alert.alert('Please fill out both fields');
       return;
     }
-    dispatch(updateUserInDB(editingUser.id, newName, newEmail));
+
     try {
+      dispatch(updateUserInDB(editingUser.user_id, newName, newEmail));
       setEditingUser(null);
       setNewName('');
       setNewEmail('');
+      Alert.alert(
+        'Success',
+        'User updated successfully',
+        [
+          {
+            text: 'Ok',
+            onPress: () => fetchUsers(),
+          },
+        ],
+        {cancelable: false},
+      );
     } catch (error) {
-      Alert.alert('Failed to update user', error.message);
+      // Handle any errors that might occur
+      Alert.alert(
+        'Failed to update user',
+        error.message || 'An error occurred',
+      );
     }
   };
 
@@ -75,9 +101,7 @@ const UserList = () => {
         <TouchableOpacity onPress={() => handleEditUser(item)}>
           <Text style={styles.editButton}>Edit</Text>
         </TouchableOpacity>
-        <TouchableOpacity
-        //  onPress={() => handleDeleteUser(item.id)}
-        >
+        <TouchableOpacity onPress={() => handleDeleteUser(item.user_id)}>
           <Text style={styles.deleteButton}>Delete</Text>
         </TouchableOpacity>
       </View>
@@ -115,6 +139,11 @@ const UserList = () => {
         keyExtractor={item => item.id}
         renderItem={renderUserItem}
         contentContainerStyle={styles.list}
+      />
+      <LoaderComponent
+        isLoading={loading || updateLoading}
+        color={AppColors.primary}
+        size={45}
       />
     </View>
   );

@@ -3,5 +3,9 @@ import rootReducers from './src/redux/rootReducers';
 
 const Store = configureStore({
   reducer: rootReducers,
+  middleware: getDefaultMiddleware =>
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }),
 });
 export default Store;
