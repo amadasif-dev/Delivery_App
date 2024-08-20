@@ -10,6 +10,7 @@ import {
 } from '../actionTypes';
 import {db} from '../../database/tables/CreateDB';
 
+//  ADD USER FUNCTION
 export const addUserToDB = (name, email) => {
   return dispatch => {
     db.transaction(tx => {
@@ -35,6 +36,7 @@ export const addUserToDB = (name, email) => {
   };
 };
 
+// FETCH_USERS_SUCCESS FUNCTION
 export const fetchUsersFromDB = () => {
   return async dispatch => {
     try {
@@ -70,6 +72,7 @@ export const fetchUsersFromDB = () => {
   };
 };
 
+// UPDATE USERS
 export const updateUserInDB = (userId, name, email) => {
   return dispatch => {
     db.transaction(tx => {
@@ -104,6 +107,7 @@ export const updateUserInDB = (userId, name, email) => {
   };
 };
 
+// DELETE USER
 export const deleteUserFromDB = userId => {
   return dispatch => {
     db.transaction(tx => {

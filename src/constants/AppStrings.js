@@ -1,6 +1,6 @@
 const AppStrings = {
   signin: 'Sign in',
-  emailAddress: 'Email Address',
+  emailAddress: 'Email your Address',
   password: 'Password',
   login: 'Login',
   anAccount: 'Dont have an Account ?',

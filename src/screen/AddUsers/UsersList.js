@@ -30,7 +30,7 @@ const UserList = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [dispatch]);
 
   const fetchUsers = () => {
     dispatch(fetchUsersFromDB());
@@ -39,21 +39,7 @@ const UserList = () => {
   const handleDeleteUser = user_id => {
     console.log(user_id);
     dispatch(deleteUserFromDB(user_id));
-    Alert.alert(
-      'Delete User',
-      'Are you sure you want to delete this user?',
-      [
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
-        {
-          text: 'Delete',
-          onPress: () => fetchUsers(),
-        },
-      ],
-      {cancelable: false},
-    );
+    fetchUsers();
   };
 
   const handleEditUser = user => {
@@ -112,21 +98,25 @@ const UserList = () => {
     <View style={styles.container}>
       {editingUser && (
         <View style={styles.editContainer}>
-          <InputTextComponents
-            style={styles.input}
-            placeholder={AppStrings.EnterYourName}
-            value={newName}
-            onChangeText={setNewName}
-          />
-          <InputTextComponents
-            style={styles.input}
-            placeholder={AppStrings.emailAddress}
-            value={newEmail}
-            onChangeText={setNewEmail}
-          />
+          <View style={styles.emailBoxStyle}>
+            <InputTextComponents
+              style={styles.emailText}
+              placeholder={AppStrings.EnterYourName}
+              value={newName}
+              onChangeText={setNewName}
+            />
+          </View>
+          <View style={styles.emailBoxStyle}>
+            <InputTextComponents
+              style={styles.emailText}
+              placeholder={AppStrings.emailAddress}
+              value={newEmail}
+              onChangeText={setNewEmail}
+            />
+          </View>
           <View style={styles.buttonContainer}>
             <ButtonTypes
-              style={styles.saveButton}
+              style={styles.btnStyle}
               text={AppStrings.save}
               btnLabelStyle={styles.btnText}
               onPress={handleSaveEdit}
@@ -158,10 +148,15 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   userContainer: {
-    backgroundColor: AppColors.lightGrey,
+    backgroundColor: AppColors.white,
     padding: 15,
     marginVertical: 10,
     borderRadius: 10,
+    shadowColor: AppColors.darkPurple,
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    shadowOffset: {width: 1, height: 5},
+    elevation: 10,
   },
   userName: {
     fontSize: 18,
@@ -178,10 +173,12 @@ const styles = StyleSheet.create({
   },
   editButton: {
     marginRight: 15,
-    color: AppColors.blue,
+    color: AppColors.darkPurple,
+    fontSize: 16,
   },
   deleteButton: {
     color: AppColors.red,
+    fontSize: 16,
   },
   editContainer: {
     marginBottom: 20,
@@ -196,12 +193,50 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   buttonContainer: {
-    marginTop: 10,
+    marginTop: 15,
   },
   saveButton: {
     backgroundColor: AppColors.blue,
   },
   list: {
     paddingBottom: 20,
+  },
+  emailText: {
+    fontFamily: 'Roboto-Light',
+    fontWeight: '400',
+    letterSpacing: -0.4,
+    fontSize: 16,
+    paddingHorizontal: 15,
+    color: AppColors.black,
+  },
+  emailBoxStyle: {
+    backgroundColor: ' #c2c0c0',
+    borderRadius: 5,
+    marginTop: 15,
+    shadowColor: '#225e6e',
+    shadowOpacity: 0.1,
+    shadowRadius: 0.5,
+    shadowOffset: {width: 0, height: 1},
+    elevation: 0.5,
+  },
+  btnStyle: {
+    width: 300,
+    paddingVertical: 15,
+    backgroundColor: '#225e6e',
+    marginTop: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: AppColors.black,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 6,
+  },
+
+  btnText: {
+    // paddingHorizontal: 55,
+    color: AppColors.white,
+    fontSize: 15,
+    fontWeight: '700',
   },
 });

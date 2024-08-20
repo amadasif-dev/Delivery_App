@@ -7,7 +7,6 @@ import {
   Image,
 } from 'react-native';
 import React, {useState} from 'react';
-import AppColor from '../theme/AppColors';
 import AppStrings from '../constants/AppStrings';
 import {Formik} from 'formik';
 import {loginValidationSchema} from '../validation/validation';
@@ -142,7 +141,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: AppColor.black,
+    shadowColor: AppColors.black,
     shadowOpacity: 0.1,
     shadowRadius: 10,
     shadowOffset: {width: 0, height: 5},
@@ -151,15 +150,15 @@ const styles = StyleSheet.create({
 
   btnText: {
     // paddingHorizontal: 55,
-    color: AppColor.white,
+    color: AppColors.white,
     fontSize: 15,
     fontWeight: '700',
   },
   errorText: {
-    color: AppColor.red,
+    color: AppColors.red,
   },
   errorText: {
-    color: AppColor.red,
+    color: AppColors.red,
     fontFamily: 'Roboto-Light',
     fontWeight: '400',
     paddingHorizontal: 25,

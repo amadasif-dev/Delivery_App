@@ -58,8 +58,7 @@ const AddUsers = () => {
           value={email}
         />
       </View>
-
-      <View style={{marginTop: 40}}>
+      <View style={{marginTop: 20}}>
         <ButtonTypes
           style={styles.btnStyle}
           text={AppStrings.save}
@@ -85,5 +84,37 @@ const styles = StyleSheet.create({
     fontSize: 16,
     paddingHorizontal: 15,
     color: AppColors.black,
+  },
+  emailBoxStyle: {
+    backgroundColor: ' #c2c0c0',
+    borderRadius: 5,
+    marginRight: 24,
+    marginLeft: 24,
+    marginTop: 15,
+    shadowColor: '#225e6e',
+    shadowOpacity: 0.1,
+    shadowRadius: 0.5,
+    shadowOffset: {width: 0, height: 1},
+    elevation: 0.5,
+  },
+  btnStyle: {
+    maxWidth: 350,
+    paddingVertical: 15,
+    backgroundColor: '#225e6e',
+    marginTop: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: AppColors.black,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 6,
+  },
+
+  btnText: {
+    // paddingHorizontal: 55,
+    color: AppColors.white,
+    fontSize: 15,
+    fontWeight: '700',
   },
 });
