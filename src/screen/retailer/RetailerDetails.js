@@ -12,6 +12,7 @@ import AppColors from '../../theme/AppColors';
 import AppImages from '../../constants/AppImages';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
+import AppStrings from '../../constants/AppStrings';
 
 const data = [
   {
@@ -75,28 +76,33 @@ const RetailerDetails = () => {
   const renderSalesOrdersItem = ({item}) => (
     <TouchableOpacity style={styles.itemContainer} onPress={handleSalesOrder}>
       <View style={styles.row}>
-        <AppIcons.icOrder width={25} height={25} />
-        <Text style={styles.textStyle}>Order no: {item.orderId}</Text>
+        <View style={{right: 5}}>
+          <AppIcons.icOrder width={30} height={30} />
+        </View>
+        <Text style={[styles.textStyle, {right: 5}]}>
+          {AppStrings.orderNo} {item.orderId}
+        </Text>
       </View>
 
       <View style={styles.row}>
         <AppIcons.icTotal width={24} height={24} />
         <Text style={[styles.textStyle, {color: AppColors.red}]}>
-          Total Quantity: {item.totalQuantity}
+          {AppStrings.totalQuantity}
+          {item.totalQuantity}
         </Text>
       </View>
 
       <View style={styles.row}>
         <AppIcons.icPrice width={24} height={24} />
         <Text style={[styles.textStyle, {color: AppColors.purple}]}>
-          Price: {item.totalAmount}
+          {AppStrings.price} {item.totalAmount}
         </Text>
       </View>
 
       <View style={styles.row}>
         <AppIcons.icDate width={24} height={24} />
         <Text style={[styles.textStyle, {color: AppColors.red}]}>
-          Date: {item.orderDate}
+          {AppStrings.date} {item.orderDate}
         </Text>
       </View>
     </TouchableOpacity>
@@ -111,11 +117,7 @@ const RetailerDetails = () => {
           {item.id}
           <Text style={[styles.cardText]}>{item.name}</Text>
         </Text>
-        <Text
-          style={[
-            styles.cardText,
-            {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
-          ]}>
+        <Text style={[styles.cardText, {fontSize: 16, color: AppColors.gray}]}>
           {item.address}
         </Text>
         <Text
@@ -148,7 +150,6 @@ const RetailerDetails = () => {
       </View>
       <View
         style={{
-          paddingHorizontal: 24,
           flexDirection: 'row',
           justifyContent: 'space-between',
           marginTop: 10,
@@ -172,9 +173,9 @@ const RetailerDetails = () => {
       <View style={styles.bottomContainer}>
         {/* Other content goes here */}
 
-        <View style={styles.bottomView}>
+        {/* <View style={styles.bottomView}>
           <Text style={styles.text}>Total Out Standarded</Text>
-        </View>
+        </View> */}
       </View>
     </View>
   );
@@ -185,20 +186,21 @@ export default RetailerDetails;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.whiteTwo,
+    backgroundColor: AppColors.white,
+    padding: 24,
   },
   bodyContainer: {
-    // backgroundColor: AppColors.white,
-    marginHorizontal: 24,
+    backgroundColor: AppColors.whiteTwo,
     marginVertical: 8,
-    borderRadius: 5,
+    borderRadius: 10,
     paddingVertical: 20,
     paddingHorizontal: 20,
-    paddingRight: 24,
-    shadowColor: AppColors.black,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    elevation: 2,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
   cardText: {
     color: AppColors.black,
@@ -215,7 +217,6 @@ const styles = StyleSheet.create({
     padding: 16,
     borderTopWidth: 1,
     borderTopColor: AppColors.black,
-    paddingHorizontal: 24,
   },
   text: {
     fontSize: 16,
@@ -228,15 +229,14 @@ const styles = StyleSheet.create({
   itemContainer: {
     marginBottom: 10,
     padding: 16,
-    // backgroundColor: AppColors.whiteTwo,
-    borderRadius: 5,
-    shadowColor: AppColors.black,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 2,
-    marginRight: 24,
-    marginLeft: 24,
+    backgroundColor: AppColors.whiteTwo,
+    borderRadius: 10,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
 
   row: {
@@ -254,10 +254,11 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.white,
     paddingHorizontal: 8,
     borderRadius: 5,
-    shadowColor: AppColors.black,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+    shadowOpacity: 0.1,
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
+    elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
 });

@@ -23,9 +23,9 @@ const SplashScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.body}>
-        <Image source={AppImages.gifLogo} style={styles.imgStyle} />
+        <Image source={AppImages.imgLogo} style={styles.imgStyle} />
         <View style={styles.textbackground}>
-          <Text style={styles.textstyle}>{AppStrings.deliveryApp}</Text>
+          {/* <Text style={styles.textstyle}>{AppStrings.deliveryApp}</Text> */}
         </View>
       </View>
     </View>
@@ -37,24 +37,25 @@ export default SplashScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.whiteTwo,
+    backgroundColor: AppColors.white,
   },
   body: {
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: '30%',
+    marginRight: 35,
   },
 
   imgStyle: {
-    width: 300,
-    height: 300,
+    width: 450,
+    height: 450,
   },
-  textstyle: {
-    fontFamily: 'Roboto-Bold',
-    fontSize: 30,
-    color: AppColors.black,
-    fontWeight: 'bold',
-  },
+  // textstyle: {
+  //   fontFamily: 'Roboto-Bold',
+  //   fontSize: 30,
+  //   color: AppColors.black,
+  //   fontWeight: 'bold',
+  // },
   // textbackground: {
 
   //   borderRadius: 10,

@@ -14,6 +14,7 @@ import com.facebook.soloader.SoLoader
 
 class MainApplication : Application(), ReactApplication {
 
+
   override val reactNativeHost: ReactNativeHost =
       object : DefaultReactNativeHost(this) {
         override fun getPackages(): List<ReactPackage> {
@@ -41,5 +42,11 @@ class MainApplication : Application(), ReactApplication {
       load()
     }
     ReactNativeFlipper.initializeFlipper(this, reactNativeHost.reactInstanceManager)
+  }
+
+  fun getPackages(): List<ReactPackage> {
+    val packages = PackageList(this).packages
+    // If you have any native modules that don't autolink, you can add them here manually.
+    return packages
   }
 }

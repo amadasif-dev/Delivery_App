@@ -1,5 +1,5 @@
 const AppStrings = {
-  signin: 'Sign in',
+  login: 'LOGIN',
   emailAddress: 'Email your Address',
   password: 'Password',
   login: 'Login',
@@ -25,5 +25,9 @@ const AppStrings = {
   stock: 'Stock',
   save: 'Save',
   EnterYourName: 'Enter Your Name',
+  orderNo: 'Order no:',
+  totalQuantity: 'Total Quantity:',
+  price: 'Price:',
+  date: 'Date:',
 };
 export default AppStrings;

@@ -42,25 +42,26 @@ const salesOrder = [
 ];
 const SalesOrderList = () => {
   const renderItem = ({item}) => (
-    <View style={styles.itemContainer}>
-      <Image source={item.images} style={styles.productImage} />
-      <View style={styles.productDetails}>
-        <Text style={styles.productName}>{item.name}</Text>
-        <Text style={styles.productPrice}>
-          {item.currency} {item.totalAmount}
-        </Text>
-        <Text style={styles.productStock}>Stock: {item.totalQuantity}</Text>
+    <View style={{flex: 1, backgroundColor: AppColors.whiteTwo, padding: 24}}>
+      <View style={styles.itemContainer}>
+        <Image source={item.images} style={styles.productImage} />
+        <View style={styles.productDetails}>
+          <Text style={styles.productName}>{item.name}</Text>
+          <Text style={styles.productPrice}>
+            {item.currency} {item.totalAmount}
+          </Text>
+          <Text style={styles.productStock}>Stock: {item.totalQuantity}</Text>
+        </View>
       </View>
     </View>
   );
 
   return (
-    <View>
+    <View style={{flex: 1, backgroundColor: AppColors.white}}>
       <FlatList
         data={salesOrder}
         renderItem={renderItem}
         keyExtractor={item => item.id}
-        contentContainerStyle={styles.listContainer}
       />
     </View>
   );
@@ -69,26 +70,24 @@ const SalesOrderList = () => {
 export default SalesOrderList;
 
 const styles = StyleSheet.create({
-  listContainer: {
-    padding: 16,
-  },
+ 
   itemContainer: {
     flexDirection: 'row',
-    marginBottom: 16,
     padding: 16,
-    // backgroundColor: '#fff',
+    backgroundColor: AppColors.whiteTwo,
     borderRadius: 8,
-    shadowColor: '#000',
     shadowOpacity: 0.1,
-    shadowRadius: 5,
-    shadowOffset: {width: 0, height: 2},
+    shadowRadius: 10,
+    shadowOffset: {width: 0, height: 5},
     elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
   productImage: {
     width: 80,
     height: 80,
     borderRadius: 8,
-    marginRight: 16,
+    marginRight: 15,
   },
   productDetails: {
     flex: 1,
@@ -97,12 +96,10 @@ const styles = StyleSheet.create({
   productName: {
     fontSize: 16,
     fontWeight: 'bold',
-    marginBottom: 4,
   },
   productDescription: {
     fontSize: 14,
     color: '#666',
-    marginBottom: 8,
   },
   productPrice: {
     fontSize: 16,

@@ -15,6 +15,7 @@ import {ButtonTypes} from '../components/ButtonComponent';
 import AppColors from '../theme/AppColors';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../constants/AppRouts';
+import { BlurView } from '@react-native-community/blur';
 
 const LoginScreen = () => {
   const navigation = useNavigation();
@@ -29,16 +30,15 @@ const LoginScreen = () => {
   };
   return (
     <ScrollView style={styles.container}>
-      <View style={styles.body}>
-        <Image source={AppImages.imgDelivery} style={styles.imgStyle} />
+      <View style={{marginTop: 10, marginLeft: 20}}>
+        <Image source={AppImages.imgLogo} style={styles.imgStyle} />
       </View>
       <View
         style={{
-          paddingTop: 50,
-          paddingHorizontal: 24,
+          paddingHorizontal: 26,
         }}>
         <Text style={[styles.textStyle, {fontWeight: '800', fontSize: 24}]}>
-          {AppStrings.signin}
+          {AppStrings.login}
         </Text>
       </View>
 
@@ -89,7 +89,7 @@ const LoginScreen = () => {
             {errors.password && touched.password && (
               <Text style={styles.errorText}>{errors.password}</Text>
             )}
-            <View style={{marginTop: 40}}>
+            <View style={{marginTop: 20}}>
               <ButtonTypes
                 style={styles.btnStyle}
                 text={AppStrings.login}
@@ -101,17 +101,16 @@ const LoginScreen = () => {
           </>
         )}
       </Formik>
-      <View
+
+      <TouchableOpacity
         style={{
           paddingHorizontal: 25,
           paddingTop: 20,
           flexDirection: 'row',
         }}>
         <Text style={[styles.textStyle]}>{AppStrings.forgotPassword}</Text>
-        <TouchableOpacity>
-          <Text style={styles.textStyle}>{AppStrings.reset}</Text>
-        </TouchableOpacity>
-      </View>
+        <Text style={styles.textStyle}>{AppStrings.reset}</Text>
+      </TouchableOpacity>
 
       {/* <LoaderComponent isLoading={loader} color={AppColor.primary} size={45} /> */}
     </ScrollView>
@@ -135,23 +134,23 @@ const styles = StyleSheet.create({
   },
 
   btnStyle: {
-    width: 300,
-    paddingVertical: 15,
-    backgroundColor: '#225e6e',
+    width: 360,
+    borderRadius: 10,
+    backgroundColor: '#f4b710',
     marginTop: 16,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: AppColors.black,
     shadowOpacity: 0.1,
     shadowRadius: 10,
     shadowOffset: {width: 0, height: 5},
-    elevation: 6,
+    elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
 
   btnText: {
-    // paddingHorizontal: 55,
-    color: AppColors.white,
-    fontSize: 15,
+    color: AppColors.black,
+    fontSize: 20,
     fontWeight: '700',
   },
   errorText: {
@@ -164,19 +163,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 25,
     marginTop: 5,
   },
-  body: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingTop: 50,
-  },
 
   imgStyle: {
     width: 350,
-    height: 155,
+    height: 350,
   },
 
   textStyle: {
-    fontSize: 12,
+    fontSize: 15,
     color: AppColors.black,
     fontFamily: 'Roboto-Light',
     fontWeight: '400',
@@ -184,15 +178,16 @@ const styles = StyleSheet.create({
     fontSize: 15,
   },
   emailBoxStyle: {
-    backgroundColor: ' #c2c0c0',
-    borderRadius: 5,
+    backgroundColor: '#beb9b5',
+    borderRadius: 10,
     marginRight: 24,
     marginLeft: 24,
     marginTop: 15,
-    shadowColor: '#225e6e',
     shadowOpacity: 0.1,
     shadowRadius: 0.5,
     shadowOffset: {width: 0, height: 1},
-    elevation: 0.5,
+    elevation: 5,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
 });

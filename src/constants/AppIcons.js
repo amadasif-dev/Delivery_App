@@ -9,8 +9,11 @@ import icOrder from '../assets/icons/icOrder.svg';
 import icMan from '../assets/icons/icMan.svg';
 import icAddItems from '../assets/icons/icAddItem.svg';
 import icAddUsers from '../assets/icons/icAddUser.svg';
+import icProfile from '../assets/icons/icProfile.svg';
+import icMenuSideBar from '../assets/icons/icMenuSideBar.svg';
 
 const AppIcons = {
+  icMenuSideBar,
   icRetailer,
   icStock,
   icPBL,
@@ -22,5 +25,6 @@ const AppIcons = {
   icMan,
   icAddItems,
   icAddUsers,
+  icProfile,
 };
 export default AppIcons;

@@ -11,6 +11,8 @@ import BackButtonScreenComponent from '../components/BackButtonComponents';
 import SalesOrderList from '../screen/retailer/SalesOrderList';
 import AddUsers from '../screen/AddUsers/AddUsers';
 import UserList from '../screen/AddUsers/UsersList';
+import AppColors from '../theme/AppColors';
+import GoogleMapintegration from '../screen/googleMap/GoogleMapintegration';
 
 const Stack = createNativeStackNavigator();
 
@@ -27,11 +29,15 @@ const StackNavigation = () => {
         name={AppRouts.dashboard}
         component={DrawerNavigation}
         options={{
-          headerShown: true,
+          
           title: 'Dashboard',
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 25,
+            color: AppColors.black,
+          },
+          headerStyle: {
+            backgroundColor: AppColors.white,
           },
           headerBackVisible: false,
           headerTitleAlign: 'center',
@@ -83,6 +89,7 @@ const StackNavigation = () => {
         name={AppRouts.addUsersScreen}
         component={AddUsers}
         options={{
+
           headerShown: true,
           title: 'Add User',
           headerTitleStyle: {
@@ -99,6 +106,20 @@ const StackNavigation = () => {
         options={{
           headerShown: true,
           title: 'User List',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            fontSize: 25,
+          },
+          headerBackVisible: true,
+          headerTitleAlign: 'center',
+        }}
+      />
+      <Stack.Screen
+        name={'GoogleMap'}
+        component={GoogleMapintegration}
+        options={{
+          headerShown: true,
+          title: 'Google Map',
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 25,

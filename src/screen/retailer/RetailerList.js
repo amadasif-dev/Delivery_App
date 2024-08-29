@@ -48,17 +48,21 @@ const RetailerList = () => {
       <TouchableOpacity
         style={styles.bodyContainer}
         onPress={handleRetailerDetails}>
-        <View style={{flexDirection:"row"}}>
-          <AppIcons.icMan width={24} height={24} />
-          <Text style={[styles.cardText]}>{item.name}</Text>
+        <View style={{flexDirection: 'row'}}>
+          <View>
+            <AppIcons.icProfile width={40} height={40} />
+          </View>
+          <View style={{flex: 1}}>
+            <Text style={[styles.cardText]}>{item.name}</Text>
+            <Text
+              style={[
+                styles.cardText,
+                {fontSize: 16, paddingHorizontal: 10, color: AppColors.gray},
+              ]}>
+              {item.address}
+            </Text>
+          </View>
         </View>
-        <Text
-          style={[
-            styles.cardText,
-            {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
-          ]}>
-          {item.address}
-        </Text>
       </TouchableOpacity>
     );
   };
@@ -80,7 +84,8 @@ export default RetailerList;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.whiteTwo,
+    backgroundColor: AppColors.white,
+    padding: 24,
   },
 
   cardText: {
@@ -88,20 +93,17 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: '800',
     paddingHorizontal: 10,
-    marginBottom: 5,
   },
   bodyContainer: {
-    // backgroundColor: AppColors.white,
-    marginHorizontal: 24,
+    backgroundColor: AppColors.whiteTwo,
     marginVertical: 8,
-    borderRadius: 5,
+    borderRadius: 10,
     paddingVertical: 20,
-    paddingHorizontal: 20,
-    paddingRight: 24,
-    shadowColor: AppColors.black,
+    paddingHorizontal: 15,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.5,
-    // shadowRadius: 3.84,
     elevation: 3,
+    borderColor: AppColors.gray,
+    borderWidth: 2,
   },
 });

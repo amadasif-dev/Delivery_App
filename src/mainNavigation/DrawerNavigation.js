@@ -11,13 +11,13 @@ const DrawerNavigation = () => {
   return (
     <Drawer.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: true,
+        headerTitleAlign: 'center',
       }}>
       <Drawer.Screen
         name={AppRouts.dashboardScreen}
         component={DashboardScreen}
         options={{
-          headerShown: false,
           title: 'Dashboard',
           headerTitleStyle: {
             fontWeight: 'bold',
