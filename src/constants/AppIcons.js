@@ -11,7 +11,17 @@ import icAddItems from '../assets/icons/icAddItem.svg';
 import icAddUsers from '../assets/icons/icAddUser.svg';
 import icProfile from '../assets/icons/icProfile.svg';
 import icMenuSideBar from '../assets/icons/icMenuSideBar.svg';
-
+import icArrowRight from '../assets/icons/icArrowRight.svg';
+import icEmail from '../assets/icons/icEmail.svg';
+import icDashboard from '../assets/icons/icDashboard.svg';
+import icDashboardUnactive from '../assets/icons/icDashboardUnactive.svg';
+import icSetting from '../assets/icons/icSetting.svg';
+import icSettingUnactive from '../assets/icons/icSettingUnactive.svg';
+import icArrowRightWhite from '../assets/icons/icArrowRightWhite.svg';
+import icOrderWhite from '../assets/icons/icOrderWhite.svg';
+import icTotalWhite from '../assets/icons/icTotalWhite.svg';
+import icPriceWhite from '../assets/icons/icPriceWhite.svg';
+import icDatewhite from '../assets/icons/icDatewhite.svg';
 const AppIcons = {
   icMenuSideBar,
   icRetailer,
@@ -26,5 +36,16 @@ const AppIcons = {
   icAddItems,
   icAddUsers,
   icProfile,
+  icArrowRight,
+  icEmail,
+  icDashboard,
+  icDashboardUnactive,
+  icSetting,
+  icSettingUnactive,
+  icArrowRightWhite,
+  icOrderWhite,
+  icTotalWhite,
+  icPriceWhite,
+  icDatewhite,
 };
 export default AppIcons;

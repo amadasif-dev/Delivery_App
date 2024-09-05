@@ -8,14 +8,24 @@ import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import MapView, {Marker} from 'react-native-maps';
+import {useSelector} from 'react-redux';
+import {FadeInLeft} from 'react-native-reanimated';
 
 const DashboardScreen = () => {
   const navigation = useNavigation();
+  const theme = useSelector(state => state.themeReducer);
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{flexGrow: 1}}>
-      <View style={styles.body}>
-        <Text style={styles.textStyle}>EMP ID: 1223</Text>
-        <Text style={[styles.textStyle, {marginLeft: 18}]}>TIME: 00:00</Text>
+    <ScrollView
+      style={[styles.container, {backgroundColor: theme.backgroundColor}]}
+      contentContainerStyle={{flexGrow: 1}}>
+      <View style={[styles.body, {backgroundColor: theme.cardBoxColor}]}>
+        <Text style={[styles.textStyle, {color: theme.textColor}]}>
+          EMP ID: 1223
+        </Text>
+        <Text
+          style={[styles.textStyle, {marginLeft: 18, color: theme.textColor}]}>
+          TIME: 00:00
+        </Text>
       </View>
 
       {/* <View style={styles.buttonContainer}>
@@ -27,45 +37,45 @@ const DashboardScreen = () => {
             <AppIcons.icAddItems width={30} height={30} />
           </TouchableOpacity>
         </View> */}
-
+      <View style={{marginTop: 10}} />
       <CardComponent
         cardContainerStyle={styles.cardContainerStyle}
-        icon={AppIcons.icRetailer}
+        // icon={AppIcons.icRetailer}
         title={AppStrings.retailer}
         cardBodySubtitleStyle={styles.cardBody}
         total={AppStrings.totalStock}
         subTitle={AppStrings.retalierVisited}
         visited={AppStrings.retailerLedt}
-        textStyle={[styles.textStyle, {color: AppColors.black}]}
         count1={100}
         count2={75}
         count3={25}
         numStyle={styles.numStyle}
-        text={'See Details'}
+        // text={'See Details'}
+        // textStyle={[styles.seeDetailTextStyle]}
         verticalLineStyle={[styles.verticalLine]}
         onPress={() => navigation.navigate(AppRouts.retailerList)}
       />
 
       <CardComponent
         cardContainerStyle={styles.cardContainerStyle}
-        icon={AppIcons.icStock}
+        // icon={AppIcons.icStock}
         title={AppStrings.stock}
         cardBodySubtitleStyle={styles.cardBody}
         total={AppStrings.totalStock}
         visited={'Left'}
         subTitle={'Delivered'}
-        textStyle={[styles.textStyle, {color: AppColors.black}]}
         count1={100}
         count2={75}
         count3={25}
         numStyle={styles.numStyle}
-        text={'See Stocks'}
+        // text={'See Stocks'}
+        // textStyle={[styles.textStyle]}
       />
       <TouchableOpacity onPress={() => navigation.navigate('GoogleMap')}>
-        <Text style={styles.mapLabel}>MAP</Text>
+        <Text style={[styles.mapLabel, {color: theme.textColor}]}>MAP</Text>
       </TouchableOpacity>
       <View style={styles.mapContainer}>
-        <MapView
+        {/* <MapView
           style={styles.map}
           initialRegion={{
             latitude: 37.78825,
@@ -81,7 +91,7 @@ const DashboardScreen = () => {
             title="My Marker"
             description="This is a description of the marker"
           />
-        </MapView>
+        </MapView> */}
       </View>
     </ScrollView>
   );
@@ -101,6 +111,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingVertical: 10,
+    shadowColor: AppColors.whiteTwo,
     shadowOpacity: 0.1,
     shadowRadius: 0.5,
     shadowOffset: {width: 0, height: 1},
@@ -122,15 +133,18 @@ const styles = StyleSheet.create({
   cardContainerStyle: {
     backgroundColor: AppColors.white,
     borderRadius: 10,
-    shadowColor: AppColors.primary,
-    shadowOpacity: 0.1,
-    shadowRadius: 1,
+    shadowColor: AppColors.whiteTwo,
+    shadowOpacity: 1,
+    shadowRadius: 0.5,
     shadowOffset: {width: 0, height: 5},
     elevation: 5,
     paddingBottom: 10,
     borderColor: AppColors.gray,
-    borderWidth: 2,
+    borderWidth: 1,
   },
+  // seeDetailTextStyle:{
+  //   paddingHorizontal:20
+  // },
   cardBody: {
     flexDirection: 'row',
     justifyContent: 'space-around',
@@ -141,7 +155,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   numStyle: {
-    fontSize: 25,
+    fontSize: 20,
     marginRight: 20,
     color: AppColors.black,
   },

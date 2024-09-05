@@ -4,8 +4,7 @@ import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
-import {toGammaSpace} from 'react-native-reanimated/lib/typescript/Colors';
-
+import {useSelector} from 'react-redux';
 const data = [
   {
     id: '1',
@@ -35,6 +34,8 @@ const data = [
 ];
 
 const RetailerList = () => {
+  const theme = useSelector(state => state.themeReducer);
+
   const navigation = useNavigation();
 
   const handleRetailerDetails = () => {
@@ -46,18 +47,20 @@ const RetailerList = () => {
   const renderItems = ({item}) => {
     return (
       <TouchableOpacity
-        style={styles.bodyContainer}
+        style={[styles.bodyContainer, {backgroundColor: theme.cardBoxColor}]}
         onPress={handleRetailerDetails}>
         <View style={{flexDirection: 'row'}}>
           <View>
-            <AppIcons.icProfile width={40} height={40} />
+            <AppIcons.icProfile width={60} height={60} />
           </View>
           <View style={{flex: 1}}>
-            <Text style={[styles.cardText]}>{item.name}</Text>
+            <Text style={[styles.cardText, {color: theme.textColor}]}>
+              {item.name}
+            </Text>
             <Text
               style={[
                 styles.cardText,
-                {fontSize: 16, paddingHorizontal: 10, color: AppColors.gray},
+                {fontSize: 16, paddingHorizontal: 10, color: AppColors.black},
               ]}>
               {item.address}
             </Text>
@@ -67,7 +70,7 @@ const RetailerList = () => {
     );
   };
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={{paddingTop: 15}}>
         <FlatList
           data={data}
@@ -99,7 +102,8 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     borderRadius: 10,
     paddingVertical: 20,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
+    shadowColor: AppColors.white,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.5,
     elevation: 3,

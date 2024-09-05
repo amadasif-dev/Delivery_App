@@ -1,12 +1,15 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, StatusBar, StyleSheet, Text, View} from 'react-native';
 import React, {useEffect} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import AppRouts from '../constants/AppRouts';
 import AppColors from '../theme/AppColors';
 import AppImages from '../constants/AppImages';
 import AppStrings from '../constants/AppStrings';
+import {useSelector} from 'react-redux';
 
 const SplashScreen = () => {
+  const theme = useSelector(state => state.themeReducer);
+
   const navigation = useNavigation();
 
   useEffect(() => {
@@ -17,17 +20,24 @@ const SplashScreen = () => {
   const HandleLogin = () => {
     const timer = setTimeout(() => {
       navigation.navigate(AppRouts.login);
-    }, 3000);
+    }, 3000); 
     return () => clearTimeout(timer);
   };
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={styles.body}>
         <Image source={AppImages.imgLogo} style={styles.imgStyle} />
         <View style={styles.textbackground}>
           {/* <Text style={styles.textstyle}>{AppStrings.deliveryApp}</Text> */}
         </View>
       </View>
+      <StatusBar
+        animated={true}
+        backgroundColor={theme.backgroundColor}
+        barStyle={theme.statusBarStyle}
+        // showHideTransition={statusBarTransition}
+        // hidden={hidden}
+      />
     </View>
   );
 };

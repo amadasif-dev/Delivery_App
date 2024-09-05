@@ -13,10 +13,12 @@ import AddUsers from '../screen/AddUsers/AddUsers';
 import UserList from '../screen/AddUsers/UsersList';
 import AppColors from '../theme/AppColors';
 import GoogleMapintegration from '../screen/googleMap/GoogleMapintegration';
+import {useSelector} from 'react-redux';
 
 const Stack = createNativeStackNavigator();
 
 const StackNavigation = () => {
+  const theme = useSelector(state => state.themeReducer);
   return (
     <Stack.Navigator
       screenOptions={{
@@ -29,16 +31,12 @@ const StackNavigation = () => {
         name={AppRouts.dashboard}
         component={DrawerNavigation}
         options={{
-          
           title: 'Dashboard',
           headerTitleStyle: {
             fontWeight: 'bold',
             fontSize: 25,
-            color: AppColors.black,
           },
-          headerStyle: {
-            backgroundColor: AppColors.white,
-          },
+
           headerBackVisible: false,
           headerTitleAlign: 'center',
         }}
@@ -53,8 +51,15 @@ const StackNavigation = () => {
             fontWeight: 'bold',
             fontSize: 25,
           },
+          headerStyle: {
+            backgroundColor: theme.backgroundColor,
+          },
+          headerTitleStyle: {
+            color: theme.textColor,
+          },
           headerBackVisible: true,
           headerTitleAlign: 'center',
+          headerTintColor: theme.textColor,
         }}
       />
       <Stack.Screen
@@ -67,8 +72,15 @@ const StackNavigation = () => {
             fontWeight: 'bold',
             fontSize: 25,
           },
+          headerStyle: {
+            backgroundColor: theme.backgroundColor,
+          },
+          headerTitleStyle: {
+            color: theme.textColor,
+          },
           headerBackVisible: true,
           headerTitleAlign: 'center',
+          headerTintColor: theme.textColor,
         }}
       />
       <Stack.Screen
@@ -89,7 +101,6 @@ const StackNavigation = () => {
         name={AppRouts.addUsersScreen}
         component={AddUsers}
         options={{
-
           headerShown: true,
           title: 'Add User',
           headerTitleStyle: {

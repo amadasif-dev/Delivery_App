@@ -15,9 +15,10 @@ import {ButtonTypes} from '../components/ButtonComponent';
 import AppColors from '../theme/AppColors';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../constants/AppRouts';
-import { BlurView } from '@react-native-community/blur';
+import {useSelector} from 'react-redux';
 
 const LoginScreen = () => {
+  const theme = useSelector(state => state.themeReducer);
   const navigation = useNavigation();
   const [error, setError] = useState(null);
 
@@ -29,7 +30,8 @@ const LoginScreen = () => {
     }
   };
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView
+      style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={{marginTop: 10, marginLeft: 20}}>
         <Image source={AppImages.imgLogo} style={styles.imgStyle} />
       </View>
@@ -37,7 +39,15 @@ const LoginScreen = () => {
         style={{
           paddingHorizontal: 26,
         }}>
-        <Text style={[styles.textStyle, {fontWeight: '800', fontSize: 24}]}>
+        <Text
+          style={[
+            styles.textStyle,
+            {
+              fontWeight: '800',
+              fontSize: 24,
+              color: theme.textColor,
+            },
+          ]}>
           {AppStrings.login}
         </Text>
       </View>
@@ -108,8 +118,12 @@ const LoginScreen = () => {
           paddingTop: 20,
           flexDirection: 'row',
         }}>
-        <Text style={[styles.textStyle]}>{AppStrings.forgotPassword}</Text>
-        <Text style={styles.textStyle}>{AppStrings.reset}</Text>
+        <Text style={[styles.textStyle, {color: theme.textColor}]}>
+          {AppStrings.forgotPassword}
+        </Text>
+        <Text style={[styles.textStyle, {color: theme.textColor}]}>
+          {AppStrings.reset}
+        </Text>
       </TouchableOpacity>
 
       {/* <LoaderComponent isLoading={loader} color={AppColor.primary} size={45} /> */}

@@ -1,8 +1,10 @@
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import AppColors from '../theme/AppColors';
+import {useSelector} from 'react-redux';
 
 const CardComponent = props => {
+  const theme = useSelector(state => state.themeReducer);
   const {
     title,
     subTitle,
@@ -25,12 +27,20 @@ const CardComponent = props => {
       onPress={onPress}
       style={[
         styles.cardContainer,
-        cardContainerStyle && {...cardContainerStyle},
+        cardContainerStyle && {
+          ...cardContainerStyle,
+          backgroundColor: theme.cardBoxColor,
+        },
       ]}>
       <View style={[styles.cardBodyTitle, cardBodyTitle && {...cardBodyTitle}]}>
         <View style={{paddingHorizontal: 10}}>{icon && <props.icon />}</View>
 
-        <Text style={{fontSize: 20, fontWeight: '800', color: AppColors.black}}>
+        <Text
+          style={{
+            fontSize: 20,
+            fontWeight: '800',
+            color: theme.mode === 'light' ? theme.textColor : AppColors.white,
+          }}>
           {title}
         </Text>
 
@@ -38,10 +48,20 @@ const CardComponent = props => {
           style={{
             paddingHorizontal: '33%',
           }}>
-          <Text style={[textStyle, {...textStyle}]}>{text}</Text>
+          <Text style={[textStyle, {...textStyle, color: theme.textColor}]}>
+            {text}
+          </Text>
         </View>
       </View>
-      <View style={styles.horizontalLine} />
+      <View
+        style={[
+          styles.horizontalLine,
+          {
+            backgroundColor:
+              theme.mode === 'light' ? theme.textColor : AppColors.white,
+          },
+        ]}
+      />
 
       <View
         style={[
@@ -49,21 +69,61 @@ const CardComponent = props => {
           cardBodySubtitleStyle && {...cardBodySubtitleStyle},
         ]}>
         <Text
-          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
+          style={[
+            styles.textStyle,
+            textStyle,
+            {
+              flex: 1,
+              textAlign: 'center',
+              color: theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
+          ]}>
           {total}
         </Text>
-        <View style={styles.verticalLine} />
+        <View
+          style={[
+            styles.verticalLine,
+            {
+              backgroundColor:
+                theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
+          ]}
+        />
         <Text
-          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
+          style={[
+            styles.textStyle,
+            textStyle,
+            {flex: 1, textAlign: 'center', color: theme.textColor},
+          ]}>
           {subTitle}
         </Text>
-        <View style={styles.verticalLine} />
+        <View
+          style={[
+            styles.verticalLine,
+            {
+              backgroundColor:
+                theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
+          ]}
+        />
         <Text
-          style={[styles.textStyle, textStyle, {flex: 1, textAlign: 'center'}]}>
+          style={[
+            styles.textStyle,
+            textStyle,
+            {flex: 1, textAlign: 'center', color: theme.textColor},
+          ]}>
           {visited}
         </Text>
       </View>
-      <View style={styles.horizontalLine} />
+      <View
+        style={[
+          styles.horizontalLine,
+          {
+            backgroundColor:
+              theme.mode === 'light' ? theme.textColor : AppColors.white,
+          },
+        ]}
+      />
 
       <View
         style={{
@@ -75,25 +135,56 @@ const CardComponent = props => {
           style={[
             styles.numStyle,
             numStyle,
-            {flex: 1, textAlign: 'center', left: 10},
+            {
+              flex: 1,
+              textAlign: 'center',
+              left: 10,
+              color: theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
           ]}>
           {count1}
         </Text>
-        <View style={[styles.verticalLine]} />
+        <View
+          style={[
+            styles.verticalLine,
+            {
+              backgroundColor:
+                theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
+          ]}
+        />
         <Text
           style={[
             styles.numStyle,
             numStyle,
-            {flex: 1, textAlign: 'center', left: 10},
+            {
+              flex: 1,
+              textAlign: 'center',
+              left: 10,
+              color: theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
           ]}>
           {count2}
         </Text>
-        <View style={[styles.verticalLine]} />
+        <View
+          style={[
+            styles.verticalLine,
+            {
+              backgroundColor:
+                theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
+          ]}
+        />
         <Text
           style={[
             styles.numStyle,
             numStyle,
-            {flex: 1, textAlign: 'center', left: 10},
+            {
+              flex: 1,
+              textAlign: 'center',
+              left: 10,
+              color: theme.mode === 'light' ? theme.textColor : AppColors.white,
+            },
           ]}>
           {count3}
         </Text>
@@ -120,6 +211,7 @@ const styles = StyleSheet.create({
   cardBodyTitle: {
     flexDirection: 'row',
     alignItems: 'center',
+
     marginTop: 10,
   },
   verticalLine: {

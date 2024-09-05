@@ -13,6 +13,7 @@ import AppImages from '../../constants/AppImages';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
 import AppStrings from '../../constants/AppStrings';
+import {useSelector} from 'react-redux';
 
 const data = [
   {
@@ -65,27 +66,40 @@ const salesOrder = [
 
 const RetailerDetails = () => {
   const navigation = useNavigation();
+  const theme = useSelector(state => state.themeReducer);
 
   const handleSalesOrder = () => {
     try {
       navigation.navigate(AppRouts.salesOrderList);
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   // order sales render function
   const renderSalesOrdersItem = ({item}) => (
-    <TouchableOpacity style={styles.itemContainer} onPress={handleSalesOrder}>
+    <TouchableOpacity
+      style={[styles.itemContainer, {backgroundColor: theme.cardBoxColor}]}
+      onPress={handleSalesOrder}>
       <View style={styles.row}>
         <View style={{right: 5}}>
-          <AppIcons.icOrder width={30} height={30} />
+          {theme.mode === 'light' ? (
+            <AppIcons.icOrder width={30} height={30} />
+          ) : (
+            <AppIcons.icOrderWhite width={30} height={30} />
+          )}
         </View>
-        <Text style={[styles.textStyle, {right: 5}]}>
+        <Text style={[styles.textStyle, {right: 5, color: theme.textColor}]}>
           {AppStrings.orderNo} {item.orderId}
         </Text>
       </View>
 
       <View style={styles.row}>
-        <AppIcons.icTotal width={24} height={24} />
+        {theme.mode === 'light' ? (
+          <AppIcons.icTotal width={24} height={24} />
+        ) : (
+          <AppIcons.icTotalWhite width={24} height={24} />
+        )}
         <Text style={[styles.textStyle, {color: AppColors.red}]}>
           {AppStrings.totalQuantity}
           {item.totalQuantity}
@@ -93,14 +107,22 @@ const RetailerDetails = () => {
       </View>
 
       <View style={styles.row}>
-        <AppIcons.icPrice width={24} height={24} />
-        <Text style={[styles.textStyle, {color: AppColors.purple}]}>
+        {theme.mode === 'light' ? (
+          <AppIcons.icPrice width={24} height={24} />
+        ) : (
+          <AppIcons.icPriceWhite width={24} height={24} />
+        )}
+        <Text style={[styles.textStyle, {color: theme.textColor}]}>
           {AppStrings.price} {item.totalAmount}
         </Text>
       </View>
 
       <View style={styles.row}>
-        <AppIcons.icDate width={24} height={24} />
+        {theme.mode === 'light' ? (
+          <AppIcons.icDate width={24} height={24} />
+        ) : (
+          <AppIcons.icDatewhite width={24} height={24} />
+        )}
         <Text style={[styles.textStyle, {color: AppColors.red}]}>
           {AppStrings.date} {item.orderDate}
         </Text>
@@ -111,26 +133,28 @@ const RetailerDetails = () => {
   // retailer render function
   const renderItems = ({item}) => {
     return (
-      <View style={styles.bodyContainer}>
-        <Text style={[styles.cardText]}>
-          {'  '}
+      <View
+        style={[styles.bodyContainer, {backgroundColor: theme.cardBoxColor}]}>
+        <Text style={[styles.cardText, {color: theme.textColor}]}>
           {item.id}
-          <Text style={[styles.cardText]}>{item.name}</Text>
+          <Text style={[styles.cardText, {color: theme.textColor}]}>
+            {item.name}
+          </Text>
         </Text>
-        <Text style={[styles.cardText, {fontSize: 16, color: AppColors.gray}]}>
+        <Text style={[styles.cardText, {fontSize: 16, color: AppColors.black}]}>
           {item.address}
         </Text>
         <Text
           style={[
             styles.cardText,
-            {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
+            {fontSize: 16, paddingHorizontal: 15, color: AppColors.black},
           ]}>
           {item.contactNo}
         </Text>
         <Text
           style={[
             styles.cardText,
-            {fontSize: 16, paddingHorizontal: 15, color: AppColors.gray},
+            {fontSize: 16, paddingHorizontal: 15, color: AppColors.black},
           ]}>
           {item.streetNo}
         </Text>
@@ -139,7 +163,7 @@ const RetailerDetails = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={{paddingTop: 15}}>
         <FlatList
           data={data}
@@ -154,7 +178,7 @@ const RetailerDetails = () => {
           justifyContent: 'space-between',
           marginTop: 10,
         }}>
-        <Text style={[styles.cardText, {color: AppColors.black}]}>
+        <Text style={[styles.cardText, {color: theme.textColor}]}>
           Sales Order
         </Text>
         <TouchableOpacity style={styles.btnAllListStyle}>
@@ -195,6 +219,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingVertical: 20,
     paddingHorizontal: 20,
+    shadowColor: AppColors.whiteTwo,
     shadowOpacity: 0.1,
     shadowRadius: 10,
     shadowOffset: {width: 0, height: 5},
@@ -234,6 +259,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 10,
     shadowOffset: {width: 0, height: 5},
+    shadowColor: AppColors.whiteTwo,
     elevation: 3,
     borderColor: AppColors.gray,
     borderWidth: 2,
