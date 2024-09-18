@@ -22,6 +22,12 @@ import icOrderWhite from '../assets/icons/icOrderWhite.svg';
 import icTotalWhite from '../assets/icons/icTotalWhite.svg';
 import icPriceWhite from '../assets/icons/icPriceWhite.svg';
 import icDatewhite from '../assets/icons/icDatewhite.svg';
+import icPassword from '../assets/icons/icPassword.svg';
+import icNotification from '../assets/icons/icNotification.svg';
+import icRVS from '../assets/icons/icRVS.svg';
+import icRC from '../assets/icons/icRC.svg';
+import icTC from '../assets/icons/icTC.svg';
+
 const AppIcons = {
   icMenuSideBar,
   icRetailer,
@@ -47,5 +53,10 @@ const AppIcons = {
   icTotalWhite,
   icPriceWhite,
   icDatewhite,
+  icPassword,
+  icNotification,
+  icRC,
+  icRVS,
+  icTC,
 };
 export default AppIcons;

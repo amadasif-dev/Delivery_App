@@ -1,14 +1,15 @@
 const AppStrings = {
   login: 'LOGIN',
-  emailAddress: 'Email your Address',
+  emailAddress: 'Email Address',
+  enterPassword: 'Enter Password',
   password: 'Password',
-  login: 'Login',
+  forgot: 'Forgot Password',
+  sigIn: 'SIGN IN',
   anAccount: 'Dont have an Account ?',
-  createOne: ' Create One',
+  reset: ' Reset',
   Password: 'Password',
   forgotPassword: 'Forgot Password ?',
-  reset: ' Reset',
-  createAccount: 'Create Account',
+  confirmPassword: 'Confirm Password',
   firstname: 'Firstname',
   lastName: 'Lastname',
   enterEmailAddress: 'Enter Email address',
@@ -29,5 +30,7 @@ const AppStrings = {
   totalQuantity: 'Total Quantity:',
   price: 'Price:',
   date: 'Date:',
+  statistics: 'Statistics',
+  overview: 'overview',
 };
 export default AppStrings;

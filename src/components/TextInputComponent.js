@@ -1,5 +1,6 @@
 import React, {Component} from 'react';
 import {View, TextInput, StyleSheet} from 'react-native';
+import AppIcons from '../constants/AppIcons';
 
 const InputTextComponents = props => {
   const {
@@ -12,9 +13,11 @@ const InputTextComponents = props => {
     keyboardType,
     secureTextEntry,
     placeholderTextColor,
+    icon,
+    iconStyle,
   } = props;
   return (
-    <View>
+    <View style={{flexDirection: 'row'}}>
       <TextInput
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor}
@@ -26,6 +29,7 @@ const InputTextComponents = props => {
         keyboardType={keyboardType}
         secureTextEntry={secureTextEntry}
       />
+      {icon && <props.icon style={[iconStyle && {...iconStyle}]} />}
     </View>
   );
 };

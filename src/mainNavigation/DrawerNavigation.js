@@ -1,42 +1,38 @@
 import React from 'react';
 import {createDrawerNavigator} from '@react-navigation/drawer';
+import {useSelector} from 'react-redux';
 import AppRouts from '../constants/AppRouts';
-import DashboardScreen from '../screen/Dashboard/DashboardScreen';
+import CustomDrawer from './CustomDrawer';
+import AppIcons from '../constants/AppIcons';
+import AppColors from '../theme/AppColors';
 import Settings from '../screen/Dashboard/Settings';
 import Logout from '../screen/Dashboard/Logout';
-import CustomDrawer from './CustomDrawer';
-import AppColors from '../theme/AppColors';
-import AppIcons from '../constants/AppIcons';
-import {useSelector} from 'react-redux';
+import BottomNavigation from './BottomNavigation';
+
 const Drawer = createDrawerNavigator();
 
 const DrawerNavigation = () => {
   const theme = useSelector(state => state.themeReducer);
+
   return (
     <Drawer.Navigator
       drawerContent={props => <CustomDrawer {...props} />}
       screenOptions={{
-        headerShown: true,
         headerTitleAlign: 'center',
-        drawerStyle: {
-          backgroundColor: theme.backgroundColor,
-          width: 300,
-        },
-        drawerLabelStyle: {
-          color: theme.textColor,
-        },
+        drawerStyle: {backgroundColor: theme.backgroundColor, width: 300},
+        drawerLabelStyle: {color: theme.textColor},
         drawerActiveTintColor: AppColors.black,
         drawerInactiveTintColor: AppColors.black,
-        // drawerActiveBackgroundColor: AppColors.white,
       }}>
       <Drawer.Screen
-        name={AppRouts.dashboardScreen}
-        component={DashboardScreen}
+        name={'Tab'}
+        component={BottomNavigation}
         options={({route}) => ({
+          headerShown: false,
           title: 'Dashboard',
           headerTitleStyle: {
             fontWeight: 'bold',
-            color:theme.textColor
+            color: theme.textColor,
           },
           headerStyle: {
             backgroundColor: theme.backgroundColor,
@@ -62,55 +58,48 @@ const DrawerNavigation = () => {
       <Drawer.Screen
         name={AppRouts.setting}
         component={Settings}
-        options={({route}) => ({
+        options={{
           title: 'Setting',
-          headerStyle: {
-            backgroundColor: theme.backgroundColor,
-          },
-          headerTitleStyle: {
-            color: theme.textColor,
-          },
+          headerStyle: {backgroundColor: theme.backgroundColor},
+          headerTitleStyle: {color: theme.textColor},
           headerTintColor: theme.textColor,
-
-          drawerIcon: ({focused, color, size}) =>
+          drawerIcon: ({focused}) =>
             focused ? (
               <AppIcons.icSetting
-                style={{color: color}}
                 width={40}
                 height={40}
+                color={theme.textColor}
               />
             ) : (
               <AppIcons.icSettingUnactive
-                style={{color: AppColors.black}}
                 width={40}
                 height={40}
+                color={AppColors.black}
               />
             ),
-        })}
+        }}
       />
       <Drawer.Screen
         name={AppRouts.logout}
         component={Logout}
-        options={({route}) => ({
+        options={{
           title: 'Logout',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-          drawerIcon: ({focused, color, size}) =>
+          headerTitleStyle: {fontWeight: 'bold'},
+          drawerIcon: ({focused}) =>
             focused ? (
               <AppIcons.icDashboard
-                style={{color: color}}
                 width={40}
                 height={40}
+                color={theme.textColor}
               />
             ) : (
               <AppIcons.icDashboardUnactive
-                style={{color: AppColors.black}}
                 width={40}
                 height={40}
+                color={AppColors.black}
               />
             ),
-        })}
+        }}
       />
     </Drawer.Navigator>
   );

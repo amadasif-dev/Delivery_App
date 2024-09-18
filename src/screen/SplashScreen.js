@@ -20,7 +20,7 @@ const SplashScreen = () => {
   const HandleLogin = () => {
     const timer = setTimeout(() => {
       navigation.navigate(AppRouts.login);
-    }, 3000); 
+    }, 3000);
     return () => clearTimeout(timer);
   };
   return (

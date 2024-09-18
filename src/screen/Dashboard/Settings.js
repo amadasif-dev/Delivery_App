@@ -11,8 +11,6 @@ import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import {toggleTheme} from '../../redux/themeAction/ThemeAction';
 import {useDispatch, useSelector} from 'react-redux';
-import {blue} from 'react-native-reanimated/lib/typescript/Colors';
-
 const data = [
   {
     id: 1,

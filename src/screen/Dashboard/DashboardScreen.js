@@ -1,99 +1,132 @@
-import {View, Text, StyleSheet, ScrollView, Image} from 'react-native';
+import {
+  FlatList,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React from 'react';
-import AppColors from '../../theme/AppColors';
-import AppStrings from '../../constants/AppStrings';
-import AppIcons from '../../constants/AppIcons';
-import CardComponent from '../../components/CardComponent';
 import {useNavigation} from '@react-navigation/native';
-import AppRouts from '../../constants/AppRouts';
-import {TouchableOpacity} from 'react-native-gesture-handler';
-import MapView, {Marker} from 'react-native-maps';
-import {useSelector} from 'react-redux';
-import {FadeInLeft} from 'react-native-reanimated';
+import AppColors from '../../theme/AppColors';
+import AppIcons from '../../constants/AppIcons';
+import AppStrings from '../../constants/AppStrings';
+import ChartComponent from '../../components/ChartComponent';
+import Ionicons from 'react-native-vector-icons/Ionicons'; // Import Ionicons
 
+const data = [
+  {
+    id: 1,
+    amount: 2000,
+    title: 'Total Customer',
+    icon: 'people-outline', // Ionicons icon name
+  },
+  {
+    id: 2,
+    amount: 3000,
+    title: 'Retailer Customer',
+    icon: 'cart-outline', // Ionicons icon name
+  },
+  {
+    id: 3,
+    amount: 5000,
+    title: 'Remaining Fix Stock',
+    icon: 'cube-outline', // Ionicons icon name
+  },
+  {
+    id: 4,
+    amount: 8000,
+    title: 'Remaining Var Stock',
+    icon: 'layers-outline', // Ionicons icon name
+  },
+];
 const DashboardScreen = () => {
   const navigation = useNavigation();
-  const theme = useSelector(state => state.themeReducer);
+
+  const renderItems = ({item}) => {
+    return (
+      <View style={{margin: 5}}>
+        <View style={styles.bodyContainer}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+            }}>
+            <Ionicons name={item.icon} size={30} />
+            <Text style={[styles.cardTextStyle, {fontWeight: 'normal'}]}>
+              {item.title}
+            </Text>
+          </View>
+          <Text style={styles.cardTextStyle}>{item.amount}</Text>
+        </View>
+      </View>
+    );
+  };
+
   return (
-    <ScrollView
-      style={[styles.container, {backgroundColor: theme.backgroundColor}]}
-      contentContainerStyle={{flexGrow: 1}}>
-      <View style={[styles.body, {backgroundColor: theme.cardBoxColor}]}>
-        <Text style={[styles.textStyle, {color: theme.textColor}]}>
-          EMP ID: 1223
-        </Text>
-        <Text
-          style={[styles.textStyle, {marginLeft: 18, color: theme.textColor}]}>
-          TIME: 00:00
-        </Text>
-      </View>
-
-      {/* <View style={styles.buttonContainer}>
+    <View style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.body}>
           <TouchableOpacity
-            onPress={() => navigation.navigate(AppRouts.addUsersScreen)}>
-            <AppIcons.icAddUsers width={30} height={30} />
+          // onPress={() => navigation.navigate(AppRoutes.profile)}
+          >
+            <AppIcons.icProfile width={40} height={40} />
           </TouchableOpacity>
-          <TouchableOpacity>
-            <AppIcons.icAddItems width={30} height={30} />
-          </TouchableOpacity>
-        </View> */}
-      <View style={{marginTop: 10}} />
-      <CardComponent
-        cardContainerStyle={styles.cardContainerStyle}
-        // icon={AppIcons.icRetailer}
-        title={AppStrings.retailer}
-        cardBodySubtitleStyle={styles.cardBody}
-        total={AppStrings.totalStock}
-        subTitle={AppStrings.retalierVisited}
-        visited={AppStrings.retailerLedt}
-        count1={100}
-        count2={75}
-        count3={25}
-        numStyle={styles.numStyle}
-        // text={'See Details'}
-        // textStyle={[styles.seeDetailTextStyle]}
-        verticalLineStyle={[styles.verticalLine]}
-        onPress={() => navigation.navigate(AppRouts.retailerList)}
-      />
 
-      <CardComponent
-        cardContainerStyle={styles.cardContainerStyle}
-        // icon={AppIcons.icStock}
-        title={AppStrings.stock}
-        cardBodySubtitleStyle={styles.cardBody}
-        total={AppStrings.totalStock}
-        visited={'Left'}
-        subTitle={'Delivered'}
-        count1={100}
-        count2={75}
-        count3={25}
-        numStyle={styles.numStyle}
-        // text={'See Stocks'}
-        // textStyle={[styles.textStyle]}
-      />
-      <TouchableOpacity onPress={() => navigation.navigate('GoogleMap')}>
-        <Text style={[styles.mapLabel, {color: theme.textColor}]}>MAP</Text>
-      </TouchableOpacity>
-      <View style={styles.mapContainer}>
-        {/* <MapView
-          style={styles.map}
-          initialRegion={{
-            latitude: 37.78825,
-            longitude: -122.4324,
-            latitudeDelta: 0.0922,
-            longitudeDelta: 0.0421,
-          }}>
-          <Marker
-            coordinate={{
-              latitude: 37.78825,
-              longitude: -122.4324,
-            }}
-            title="My Marker"
-            description="This is a description of the marker"
-          />
-        </MapView> */}
-      </View>
-    </ScrollView>
+          <TouchableOpacity>
+            <AppIcons.icNotification width={30} height={30} />
+          </TouchableOpacity>
+        </View>
+
+        <Text style={styles.newTextStyle}>{AppStrings.overview}</Text>
+
+        <View style={{marginTop: 20}}>
+          <FlatList data={data} renderItem={renderItems} numColumns={2} />
+        </View>
+        <View style={{paddingTop: 20}} />
+        <View style={styles.chartBoxStyle}>
+          <View
+            style={[{flexDirection: 'row', justifyContent: 'space-between'}]}>
+            <Text style={[styles.cardTextStyle, {color: AppColors.black}]}>
+              {AppStrings.statistics}
+            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <View
+                style={{
+                  borderRadius: 5,
+                  backgroundColor: AppColors.red,
+                  width: 10,
+                  height: 10,
+                  marginRight: 10,
+                }}
+              />
+              <Text style={styles.salesTextStyle}>Sales</Text>
+              <View
+                style={{
+                  borderRadius: 5,
+                  backgroundColor: '#E99393',
+                  width: 10,
+                  height: 10,
+                  marginRight: 10,
+                }}
+              />
+              <Text style={styles.salesTextStyle}>Returns</Text>
+            </View>
+          </View>
+          <View style={{paddingTop: 20}}>
+            <ChartComponent />
+          </View>
+        </View>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -102,73 +135,55 @@ export default DashboardScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.whiteTwo,
-    padding: 24,
+    backgroundColor: AppColors.white,
   },
   body: {
-    backgroundColor: AppColors.white,
-    borderRadius: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    shadowColor: AppColors.whiteTwo,
-    shadowOpacity: 0.1,
-    shadowRadius: 0.5,
-    shadowOffset: {width: 0, height: 1},
-    elevation: 2,
-    borderColor: AppColors.gray,
-    borderWidth: 2,
+    alignItems: 'center',
+    margin: 20,
   },
-  buttonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginBottom: 20,
-  },
-  textStyle: {
-    paddingHorizontal: 15,
-    fontSize: 15,
-    fontWeight: '700',
+  newTextStyle: {
+    fontWeight: 'normal',
     color: AppColors.black,
+    fontSize: 25,
+    letterSpacing: 0.5,
+    marginHorizontal: 20,
   },
-  cardContainerStyle: {
-    backgroundColor: AppColors.white,
+  bodyContainer: {
+    backgroundColor: '#E99393',
     borderRadius: 10,
-    shadowColor: AppColors.whiteTwo,
-    shadowOpacity: 1,
-    shadowRadius: 0.5,
-    shadowOffset: {width: 0, height: 5},
+    paddingHorizontal: 10,
+    width: 190,
+    height: 100,
+    justifyContent: 'center',
     elevation: 5,
-    paddingBottom: 10,
-    borderColor: AppColors.gray,
-    borderWidth: 1,
   },
-  // seeDetailTextStyle:{
-  //   paddingHorizontal:20
-  // },
-  cardBody: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  verticalLine: {
-    width: 1,
-    backgroundColor: AppColors.black,
-    height: '100%',
-  },
-  numStyle: {
-    fontSize: 20,
-    marginRight: 20,
-    color: AppColors.black,
-  },
-  mapLabel: {
+
+  cardTextStyle: {
     fontSize: 18,
     fontWeight: 'bold',
-    marginVertical: 10,
+    color: AppColors.white,
+    paddingHorizontal: 5,
   },
-  mapContainer: {
-    height: 300,
-    marginBottom: 20,
+  textStyleCard: {
+    position: 'absolute',
+    bottom: 10,
+    right: 10,
+    flexDirection: 'row',
+    backgroundColor: '#E53636',
+    alignItems: 'center',
+    paddingHorizontal: 5,
+    borderRadius: 5,
   },
-  map: {
-    ...StyleSheet.absoluteFillObject,
+  chartBoxStyle: {
+    backgroundColor: AppColors.white,
+    borderRadius: 5,
+    paddingTop: 10,
+    paddingLeft: 10,
+    marginLeft: 5,
+  },
+  salesTextStyle: {
+    marginRight: 20,
   },
 });

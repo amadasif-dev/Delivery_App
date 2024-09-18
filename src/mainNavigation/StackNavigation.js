@@ -1,24 +1,24 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-
 import AppRouts from '../constants/AppRouts';
-import DrawerNavigation from './DrawerNavigation';
 import SplashScreen from '../screen/SplashScreen';
-import LoginScreen from '../screen/LoginScreen';
 import RetailerList from '../screen/retailer/RetailerList';
 import RetailerDetails from '../screen/retailer/RetailerDetails';
-import BackButtonScreenComponent from '../components/BackButtonComponents';
 import SalesOrderList from '../screen/retailer/SalesOrderList';
 import AddUsers from '../screen/AddUsers/AddUsers';
 import UserList from '../screen/AddUsers/UsersList';
-import AppColors from '../theme/AppColors';
 import GoogleMapintegration from '../screen/googleMap/GoogleMapintegration';
+import DashboardScreen from '../screen/Dashboard/DashboardScreen';
+import LoginScreen from '../screen/authScreens/LoginScreen';
 import {useSelector} from 'react-redux';
+import ForgotScreen from '../screen/authScreens/forgotScreen';
+import DrawerNavigation from './DrawerNavigation';
 
 const Stack = createNativeStackNavigator();
 
 const StackNavigation = () => {
   const theme = useSelector(state => state.themeReducer);
+
   return (
     <Stack.Navigator
       screenOptions={{
@@ -30,16 +30,7 @@ const StackNavigation = () => {
       <Stack.Screen
         name={AppRouts.dashboard}
         component={DrawerNavigation}
-        options={{
-          title: 'Dashboard',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-            fontSize: 25,
-          },
-
-          headerBackVisible: false,
-          headerTitleAlign: 'center',
-        }}
+        options={{headerShown: false}}
       />
       <Stack.Screen
         name={AppRouts.retailerList}
@@ -63,10 +54,10 @@ const StackNavigation = () => {
         }}
       />
       <Stack.Screen
-        name={AppRouts.retailerDetails}
-        component={RetailerDetails}
+        name={AppRouts.forgotScreen}
+        component={ForgotScreen}
         options={{
-          headerShown: true,
+          headerShown: false,
           title: 'Retailer Dtails',
           headerTitleStyle: {
             fontWeight: 'bold',
