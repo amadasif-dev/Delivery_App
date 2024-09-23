@@ -7,4 +7,9 @@ export default AppImages = {
   gifLogo: require('../assets/images/gif.gif'),
   deliveryGif: require('../assets/images/deliveryGif.gif'),
   imgLogo: require('../assets/images/imgLogo.png'),
+  imgTc: require('../assets/images/imgTc.png'),
+  imgRc: require('../assets/images/imgRc.png'),
+  imgFixStock: require('../assets/images/imgFixStock.png'),
+  imgRvS: require('../assets/images/imgRvS.png'),
+  imgPin: require('../assets/images/pin.png'),
 };

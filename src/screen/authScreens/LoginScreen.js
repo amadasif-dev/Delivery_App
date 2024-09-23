@@ -179,6 +179,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 15,
     marginTop: 10,
+    elevation:5
   },
   emailText: {
     paddingHorizontal: 7,
@@ -203,11 +204,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E99393',
     justifyContent: 'center',
     alignItems: 'center',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: {width: 0, height: 5},
-    elevation: 3,
-    borderColor: AppColors.gray,
+    elevation: 5,
   },
 
   btnText: {

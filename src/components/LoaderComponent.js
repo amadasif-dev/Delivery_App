@@ -18,8 +18,7 @@ const LoaderComponent = props => {
             flex: 1,
             justifyContent: 'center',
             alignItems: 'center',
-            marginTop:22
-            
+            marginTop: 22,
           }}>
           <View>
             <MaterialIndicator color={color} size={size} />
@@ -31,7 +30,7 @@ const LoaderComponent = props => {
 };
 const styles = StyleSheet.create({
   ModalContainer: {
-    backgroundColor: "#000",
+    backgroundColor: 'rgba(195, 195, 195, 0.8)',
     flex: 1,
   },
 });

@@ -27,8 +27,12 @@ import icNotification from '../assets/icons/icNotification.svg';
 import icRVS from '../assets/icons/icRVS.svg';
 import icRC from '../assets/icons/icRC.svg';
 import icTC from '../assets/icons/icTC.svg';
-
+import icMarker from '../assets/icons/icMarker.svg';
+import icMap from '../assets/icons/IcMap.svg';
+import icState from '../assets/icons/icState.svg';
 const AppIcons = {
+  icState,
+  icMarker,
   icMenuSideBar,
   icRetailer,
   icStock,
@@ -58,5 +62,6 @@ const AppIcons = {
   icRC,
   icRVS,
   icTC,
+  icMap,
 };
 export default AppIcons;

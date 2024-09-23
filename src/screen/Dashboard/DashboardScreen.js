@@ -8,84 +8,128 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import AppStrings from '../../constants/AppStrings';
 import ChartComponent from '../../components/ChartComponent';
 import Ionicons from 'react-native-vector-icons/Ionicons'; // Import Ionicons
+import {ButtonTypes} from '../../components/ButtonComponent';
+import MapBoxComponent from '../../components/MapBoxComponent';
+import {useDispatch, useSelector} from 'react-redux';
+import {fetchListOfCustomerAsync} from '../../redux/customerAction/action';
+import LoaderComponent from '../../components/LoaderComponent';
 
-const data = [
-  {
-    id: 1,
-    amount: 2000,
-    title: 'Total Customer',
-    icon: 'people-outline', // Ionicons icon name
-  },
-  {
-    id: 2,
-    amount: 3000,
-    title: 'Retailer Customer',
-    icon: 'cart-outline', // Ionicons icon name
-  },
-  {
-    id: 3,
-    amount: 5000,
-    title: 'Remaining Fix Stock',
-    icon: 'cube-outline', // Ionicons icon name
-  },
-  {
-    id: 4,
-    amount: 8000,
-    title: 'Remaining Var Stock',
-    icon: 'layers-outline', // Ionicons icon name
-  },
-];
+// const data = [
+//   {
+//     id: 1,
+//     amount: 2000,
+//     title: 'Total Customer',
+//     icon: 'people-outline', // Ionicons icon name
+//   },
+//   {
+//     id: 2,
+//     amount: 3000,
+//     title: 'Retailer Customer',
+//     icon: 'cart-outline', // Ionicons icon name
+//   },
+//   {
+//     id: 3,
+//     amount: 5000,
+//     title: 'Remaining Fix Stock',
+//     icon: 'cube-outline', // Ionicons icon name
+//   },
+//   {
+//     id: 4,
+//     amount: 8000,
+//     title: 'Remaining Var Stock',
+//     icon: 'layers-outline', // Ionicons icon name
+//   },
+// ];
 const DashboardScreen = () => {
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const theme = useSelector(state => state.themeReducer);
+  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
+    useSelector(state => state.customerReducers);
+  useEffect(() => {
+    dispatch(fetchListOfCustomerAsync());
+  }, [dispatch]);
 
-  const renderItems = ({item}) => {
-    return (
-      <View style={{margin: 5}}>
-        <View style={styles.bodyContainer}>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'flex-start',
-              alignItems: 'center',
-            }}>
-            <Ionicons name={item.icon} size={30} />
-            <Text style={[styles.cardTextStyle, {fontWeight: 'normal'}]}>
-              {item.title}
-            </Text>
-          </View>
-          <Text style={styles.cardTextStyle}>{item.amount}</Text>
-        </View>
-      </View>
-    );
+  const handleMap = () => {
+    try {
+      navigation.navigate('Map');
+    } catch (error) {}
   };
-
   return (
     <View style={styles.container}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false} overScrollMode="never">
         <View style={styles.body}>
-          <TouchableOpacity
-          // onPress={() => navigation.navigate(AppRoutes.profile)}
-          >
+          <TouchableOpacity>
             <AppIcons.icProfile width={40} height={40} />
           </TouchableOpacity>
-
           <TouchableOpacity>
             <AppIcons.icNotification width={30} height={30} />
           </TouchableOpacity>
         </View>
-
         <Text style={styles.newTextStyle}>{AppStrings.overview}</Text>
-
-        <View style={{marginTop: 20}}>
-          <FlatList data={data} renderItem={renderItems} numColumns={2} />
+        <View
+          style={{
+            flexWrap: 'wrap',
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginTop: 20,
+            paddingRight: 10,
+            paddingLeft: 5,
+          }}>
+          {listOfCustomer.map(item => {
+            return (
+              <View
+                key={item.customer_id.toString()}
+                style={{width: '50%', marginVertical: 5}}>
+                <View style={styles.bodyContainer}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      justifyContent: 'flex-start',
+                      alignItems: 'center',
+                    }}>
+                    <Text
+                      style={[
+                        styles.cardTextStyle,
+                        {fontWeight: 'bold', fontSize: 22},
+                      ]}>
+                      {item.customer_name}
+                    </Text>
+                  </View>
+                  <Text style={styles.cardTextStyle}>
+                    Balance: {item.customer_balance}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
         </View>
+        <View style={{marginTop: 30}}>
+          <ButtonTypes
+            style={styles.btnStyle}
+            text={'MAP'}
+            btnLabelStyle={styles.btnText}
+            icon={AppIcons.icMap}
+            onPress={handleMap}
+          />
+        </View>
+        <View style={{marginTop: 30}}>
+          <ButtonTypes
+            style={styles.btnStyle}
+            text={AppStrings.statistics}
+            btnLabelStyle={styles.btnText}
+            icon={AppIcons.icState}
+            // onPress={navigation.navigate('Map')}
+          />
+        </View>
+
         <View style={{paddingTop: 20}} />
         <View style={styles.chartBoxStyle}>
           <View
@@ -112,7 +156,7 @@ const DashboardScreen = () => {
               <View
                 style={{
                   borderRadius: 5,
-                  backgroundColor: '#E99393',
+                  backgroundColor: AppColors.secondary,
                   width: 10,
                   height: 10,
                   marginRight: 10,
@@ -121,11 +165,17 @@ const DashboardScreen = () => {
               <Text style={styles.salesTextStyle}>Returns</Text>
             </View>
           </View>
+
           <View style={{paddingTop: 20}}>
             <ChartComponent />
           </View>
         </View>
       </ScrollView>
+      <LoaderComponent
+        isLoading={listOfCustomerLoading}
+        color={AppColors.secondary}
+        size={45}
+      />
     </View>
   );
 };
@@ -144,27 +194,28 @@ const styles = StyleSheet.create({
     margin: 20,
   },
   newTextStyle: {
-    fontWeight: 'normal',
-    color: AppColors.black,
+    fontWeight: 'bold',
+    color: AppColors.secondary,
     fontSize: 25,
     letterSpacing: 0.5,
     marginHorizontal: 20,
   },
   bodyContainer: {
-    backgroundColor: '#E99393',
+    backgroundColor: AppColors.secondary,
     borderRadius: 10,
     paddingHorizontal: 10,
-    width: 190,
+    width: 180,
     height: 100,
     justifyContent: 'center',
     elevation: 5,
+    left: 5,
   },
 
   cardTextStyle: {
-    fontSize: 18,
+    fontSize: 15,
     fontWeight: 'bold',
     color: AppColors.white,
-    paddingHorizontal: 5,
+    paddingVertical: 5,
   },
   textStyleCard: {
     position: 'absolute',
@@ -185,5 +236,19 @@ const styles = StyleSheet.create({
   },
   salesTextStyle: {
     marginRight: 20,
+  },
+  btnStyle: {
+    width: 370,
+    borderRadius: 10,
+    backgroundColor: '#F6ECEC',
+    elevation: 5,
+    paddingHorizontal: 10,
+  },
+
+  btnText: {
+    color: AppColors.black,
+    fontSize: 20,
+    fontWeight: '700',
+    paddingHorizontal: 10,
   },
 });

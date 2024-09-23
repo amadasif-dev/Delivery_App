@@ -135,6 +135,11 @@ dependencies {
     implementation 'com.google.android.gms:play-services-base:18.5.0'
     implementation 'com.google.android.gms:play-services-maps:19.0.0'
     implementation "com.android.support:appcompat-v7:$supportLibVersion"
+    // Loaction Permission 
+    // implementation project(':react-native-location')
+    // SQLite 
+    // implementation project(':react-native-sqlite-storage')
+
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

@@ -15,56 +15,11 @@ import AppRouts from '../../constants/AppRouts';
 import AppStrings from '../../constants/AppStrings';
 import {useSelector} from 'react-redux';
 
-const data = [
-  {
-    id: '1',
-    name: 'John Doe',
-    address: '123 Main St, Cityville, ST 12345',
-    contactNo: '555-1234',
-    streetNo: '123',
-  },
-];
+const RetailerDetails = ({route}) => {
+  console.log(route);
+  const items = route?.params?.items;
+  console.log(items);
 
-const salesOrder = [
-  {
-    orderId: 'SO12345',
-    name: 'PEPSI ZERO',
-    orderDate: '2024-08-09',
-    totalQuantity: 100,
-    totalAmount: 499.99,
-    currency: 'PKR',
-    images: AppImages.imagPepsiZero,
-  },
-  {
-    orderId: 'SO123456',
-    name: '7UP',
-    orderDate: '2024-08-09',
-    totalQuantity: 107,
-    totalAmount: 499.99,
-    currency: 'PKR',
-    images: AppImages.img7UP,
-  },
-  {
-    orderId: 'SO1234567',
-    name: 'MIRINDA',
-    orderDate: '2024-08-09',
-    totalQuantity: 1052,
-    totalAmount: 499.99,
-    currency: 'PKR',
-    images: AppImages.imgMirinda,
-  },
-  {
-    orderId: 'SO12345678',
-    name: 'MOUNTAIN DEW',
-    orderDate: '2024-08-09',
-    totalQuantity: 222,
-    totalAmount: 499.99,
-    currency: 'PKR',
-    images: AppImages.imgDew,
-  },
-];
-
-const RetailerDetails = () => {
   const navigation = useNavigation();
   const theme = useSelector(state => state.themeReducer);
 
@@ -164,42 +119,15 @@ const RetailerDetails = () => {
 
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
-      <View style={{paddingTop: 15}}>
-        <FlatList
-          data={data}
-          renderItem={renderItems}
-          keyExtractor={item => item.id.toString()}
-          showsHorizontalScrollIndicator={false}
-        />
-      </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          marginTop: 10,
-        }}>
-        <Text style={[styles.cardText, {color: theme.textColor}]}>
-          Sales Order
-        </Text>
-        <TouchableOpacity style={styles.btnAllListStyle}>
-          <Text style={[styles.cardText]}>All List</Text>
-        </TouchableOpacity>
-      </View>
+      <View>{/* <Text>{items}</Text> */}</View>
       <View style={{paddingTop: 15}}>
         <FlatList
           overScrollMode="never"
-          data={salesOrder}
+          // data={salesOrder}
           renderItem={renderSalesOrdersItem}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.listContainer}
         />
-      </View>
-      <View style={styles.bottomContainer}>
-        {/* Other content goes here */}
-
-        {/* <View style={styles.bottomView}>
-          <Text style={styles.text}>Total Out Standarded</Text>
-        </View> */}
       </View>
     </View>
   );
@@ -228,8 +156,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
   },
   cardText: {
-    color: AppColors.black,
-    fontSize: 20,
+    color: AppColors.secondary,
+    fontSize: 25,
     fontWeight: '800',
   },
   bottomContainer: {
@@ -275,16 +203,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     paddingHorizontal: 10,
     color: AppColors.black,
-  },
-  btnAllListStyle: {
-    backgroundColor: AppColors.white,
-    paddingHorizontal: 8,
-    borderRadius: 5,
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: {width: 0, height: 5},
-    elevation: 3,
-    borderColor: AppColors.gray,
-    borderWidth: 2,
   },
 });

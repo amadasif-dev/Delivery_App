@@ -24,5 +24,6 @@
     <meta-data
       android:name="com.google.android.geo.API_KEY"
       android:value="https://maps.googleapis.com/maps/api/js?key=AIzaSyC4R6AN7SmujjPUIGKdyao2Kqitzr1kiRg" />
+
   </application>
 </manifest>

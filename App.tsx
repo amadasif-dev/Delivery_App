@@ -6,9 +6,11 @@ import {
   SafeAreaProvider,
   SafeAreaView,
 } from 'react-native-safe-area-context';
-import {Platform, StatusBar, StyleSheet} from 'react-native';
+import {Platform, StatusBar, StyleSheet, Text, View} from 'react-native';
 import AppColors from './src/theme/AppColors';
 import {useSelector} from 'react-redux';
+import MapBoxComponent from './src/components/MapBoxComponent';
+import {GestureHandlerRootView} from 'react-native-gesture-handler';
 
 // const STYLES = ['default', 'dark-content', 'light-content'];
 const App = () => {
@@ -16,9 +18,11 @@ const App = () => {
 
   return (
     <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-      <NavigationContainer>
-        <StackNavigation />
-      </NavigationContainer>
+      <GestureHandlerRootView>
+        <NavigationContainer>
+          <StackNavigation />
+        </NavigationContainer>
+      </GestureHandlerRootView>
     </SafeAreaProvider>
   );
 };

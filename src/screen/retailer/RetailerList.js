@@ -1,68 +1,66 @@
 import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
-import React from 'react';
+import React, {useEffect} from 'react';
 import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import {useNavigation} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
-import {useSelector} from 'react-redux';
-const data = [
-  {
-    id: '1',
-    name: 'John Doe',
-    address: '123 Main St, Cityville, ST 12345',
-  },
-  {
-    id: '2',
-    name: 'Jane Smith',
-    address: '456 Elm St, Townsville, ST 67890',
-  },
-  {
-    id: '3',
-    name: 'Alice Johnson',
-    address: '789 Oak St, Villageville, ST 11223',
-  },
-  {
-    id: '4',
-    name: 'Bob Brown',
-    address: '101 Maple St, Hamletville, ST 44556',
-  },
-  {
-    id: '5',
-    name: 'Eve Davis',
-    address: '202 Pine St, Boroughville, ST 77889',
-  },
-];
+import {useDispatch, useSelector} from 'react-redux';
+import {fetchListOfCustomerAsync} from '../../redux/customerAction/action';
+import LoaderComponent from '../../components/LoaderComponent';
 
 const RetailerList = () => {
-  const theme = useSelector(state => state.themeReducer);
-
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const theme = useSelector(state => state.themeReducer);
+  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
+    useSelector(state => state.customerReducers);
+  useEffect(() => {
+    dispatch(fetchListOfCustomerAsync());
+  }, [dispatch]);
 
-  const handleRetailerDetails = () => {
+  const handleRetailerDetails = items => {
     try {
-      navigation.navigate(AppRouts.retailerDetails);
-    } catch (error) {}
+      navigation.navigate(AppRouts.retailerDetails, {items});
+      console.log('id', items);
+    } catch (error) {
+      console.log('error', error);
+    }
   };
 
   const renderItems = ({item}) => {
     return (
       <TouchableOpacity
-        style={[styles.bodyContainer, {backgroundColor: theme.cardBoxColor}]}
-        onPress={handleRetailerDetails}>
+        style={[styles.bodyContainer, {}]}
+        onPress={() => handleRetailerDetails(item)}>
         <View style={{flexDirection: 'row'}}>
           <View>
             <AppIcons.icProfile width={60} height={60} />
           </View>
           <View style={{flex: 1}}>
             <Text style={[styles.cardText, {color: theme.textColor}]}>
-              {item.name}
+              {item.customer_name}
             </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+              <Text
+                style={[
+                  styles.cardText,
+                  {fontSize: 16, paddingHorizontal: 10, color: AppColors.gray},
+                ]}>
+                Location: {item.address.street}
+              </Text>
+              <AppIcons.icArrowRight />
+            </View>
             <Text
               style={[
                 styles.cardText,
-                {fontSize: 16, paddingHorizontal: 10, color: AppColors.black},
+                {fontSize: 16, paddingHorizontal: 10, color: AppColors.gray},
               ]}>
-              {item.address}
+              Phone: {item.phone}
             </Text>
           </View>
         </View>
@@ -72,13 +70,24 @@ const RetailerList = () => {
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={{paddingTop: 15}}>
+        <View>
+          <Text style={styles.RetailersStyle}>Retailers List </Text>
+        </View>
         <FlatList
-          data={data}
+          data={listOfCustomer}
           renderItem={renderItems}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => item.customer_id.toString()}
           showsHorizontalScrollIndicator={false}
+          ListEmptyComponent={
+            <Text style={styles.emptyText}>No Retailer List Found</Text>
+          }
         />
       </View>
+      <LoaderComponent
+        isLoading={listOfCustomerLoading}
+        color={AppColors.secondary}
+        size={45}
+      />
     </View>
   );
 };
@@ -88,7 +97,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: AppColors.white,
-    padding: 24,
+    padding: 20,
   },
 
   cardText: {
@@ -98,16 +107,29 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   bodyContainer: {
-    backgroundColor: AppColors.whiteTwo,
-    marginVertical: 8,
+    backgroundColor: AppColors.lightPink,
     borderRadius: 10,
-    paddingVertical: 20,
-    paddingHorizontal: 10,
-    shadowColor: AppColors.white,
+    marginTop: 15,
+    justifyContent: 'center',
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    elevation: 4,
+    shadowColor: AppColors.black,
     shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.5,
-    elevation: 3,
-    borderColor: AppColors.gray,
-    borderWidth: 2,
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+  },
+  RetailersStyle: {
+    fontWeight: 'bold',
+    color: AppColors.secondary,
+    fontSize: 25,
+    letterSpacing: 0.5,
+  },
+  emptyText: {
+    fontSize: 20,
+    marginTop: 20,
+    alignItems: 'center',
+    fontWeight: 'bold',
+    color: AppColors.gray,
   },
 });

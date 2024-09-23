@@ -31,6 +31,6 @@ const AppStrings = {
   price: 'Price:',
   date: 'Date:',
   statistics: 'Statistics',
-  overview: 'overview',
+  overview: 'Overview',
 };
 export default AppStrings;
