@@ -107,6 +107,10 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
 }
 
 dependencies {
@@ -139,6 +143,8 @@ dependencies {
     // implementation project(':react-native-location')
     // SQLite 
     // implementation project(':react-native-sqlite-storage')
+    // mAPBOX 
+    implementation("com.mapbox.maps:android:11.6.1")
 
 
     if (hermesEnabled.toBoolean()) {

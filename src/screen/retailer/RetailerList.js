@@ -19,9 +19,9 @@ const RetailerList = () => {
   }, [dispatch]);
 
   const handleRetailerDetails = items => {
+    console.log('id', items);
     try {
-      navigation.navigate(AppRouts.retailerDetails, {items});
-      console.log('id', items);
+      navigation.navigate("RetailersDetailsTab", items);
     } catch (error) {
       console.log('error', error);
     }
@@ -31,7 +31,7 @@ const RetailerList = () => {
     return (
       <TouchableOpacity
         style={[styles.bodyContainer, {}]}
-        onPress={() => handleRetailerDetails(item)}>
+        onPress={() => handleRetailerDetails({item})}>
         <View style={{flexDirection: 'row'}}>
           <View>
             <AppIcons.icProfile width={60} height={60} />

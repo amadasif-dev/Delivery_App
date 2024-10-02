@@ -1,0 +1,4 @@
+export const MAPBOX_ACCESS_TOKEN = {
+  MAPBOX_ACCESS_TOKEN:
+    'sk.eyJ1IjoidGVjaGFjdXJhY2N5IiwiYSI6ImNtMTloM3ozdDFlMHQyanNjeWUwYjdsam8ifQ.mA5ISU2RDXN08miGBqp2XA',
+};

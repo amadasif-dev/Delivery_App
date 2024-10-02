@@ -6,6 +6,7 @@ import SalesOrderList from '../screen/retailer/SalesOrderList';
 import AppColors from '../theme/AppColors';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import CustomTabBar from './CustomTopTabBar';
+import AppRouts from '../constants/AppRouts';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -36,7 +37,7 @@ const TopTabNavigation = () => {
           headerShown: false, // Optional: hide the header if you don't need it
         }}>
         <Tab.Screen
-          name="RetailerDetails"
+          name={AppRouts.retailerDetails}
           component={RetailerDetails}
           options={{
             title: 'Sale Orders',

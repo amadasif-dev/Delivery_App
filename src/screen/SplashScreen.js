@@ -1,4 +1,11 @@
-import {Image, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {
+  Dimensions,
+  Image,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React, {useEffect} from 'react';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import AppRouts from '../constants/AppRouts';
@@ -7,6 +14,7 @@ import AppImages from '../constants/AppImages';
 import AppStrings from '../constants/AppStrings';
 import {useSelector} from 'react-redux';
 
+const {width, height} = Dimensions.get('window');
 const SplashScreen = () => {
   const theme = useSelector(state => state.themeReducer);
 
@@ -25,18 +33,14 @@ const SplashScreen = () => {
   };
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
+      <View style={{marginTop: '35%'}} />
       <View style={styles.body}>
         <Image source={AppImages.imgLogo} style={styles.imgStyle} />
-        <View style={styles.textbackground}>
-          {/* <Text style={styles.textstyle}>{AppStrings.deliveryApp}</Text> */}
-        </View>
       </View>
       <StatusBar
         animated={true}
         backgroundColor={theme.backgroundColor}
         barStyle={theme.statusBarStyle}
-        // showHideTransition={statusBarTransition}
-        // hidden={hidden}
       />
     </View>
   );
@@ -52,27 +56,12 @@ const styles = StyleSheet.create({
   body: {
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop: '30%',
-    marginRight: 35,
   },
 
   imgStyle: {
-    width: 450,
-    height: 450,
+    width: '100%',
+    height: '70%',
+    alignItems: 'center',
+    marginRight: 25,
   },
-  // textstyle: {
-  //   fontFamily: 'Roboto-Bold',
-  //   fontSize: 30,
-  //   color: AppColors.black,
-  //   fontWeight: 'bold',
-  // },
-  // textbackground: {
-
-  //   borderRadius: 10,
-  //   shadowColor: AppColors.white,
-  //   shadowOffset: {width: 1, height: 2},
-  //   shadowOpacity: 1,
-  //   shadowRadius: 4,
-  //   elevation: 5,
-  // },
 });

@@ -10,14 +10,16 @@ import React from 'react';
 import AppIcons from '../../constants/AppIcons';
 import AppColors from '../../theme/AppColors';
 import AppImages from '../../constants/AppImages';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import AppRouts from '../../constants/AppRouts';
 import AppStrings from '../../constants/AppStrings';
 import {useSelector} from 'react-redux';
 
-const RetailerDetails = ({route}) => {
-  console.log(route);
-  const items = route?.params?.items;
+const RetailerDetails = props => {
+  const route = useRoute();
+
+  console.log('route', route);
+  const items = props.route?.params?.items;
   console.log(items);
 
   const navigation = useNavigation();
@@ -121,13 +123,13 @@ const RetailerDetails = ({route}) => {
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View>{/* <Text>{items}</Text> */}</View>
       <View style={{paddingTop: 15}}>
-        <FlatList
+        {/* <FlatList
           overScrollMode="never"
           // data={salesOrder}
           renderItem={renderSalesOrdersItem}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.listContainer}
-        />
+        /> */}
       </View>
     </View>
   );

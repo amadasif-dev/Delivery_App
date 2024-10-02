@@ -22,7 +22,9 @@ buildscript {
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
         classpath 'com.android.tools.build:gradle:8.1.1'
     }
+
 }
+
 allprojects {
     repositories {
         maven {

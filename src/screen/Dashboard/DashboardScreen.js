@@ -1,12 +1,11 @@
 import {
-  FlatList,
-  Image,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
+  Dimensions,
+  Platform,
 } from 'react-native';
 import React, {useEffect} from 'react';
 import {useNavigation} from '@react-navigation/native';
@@ -14,45 +13,22 @@ import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import AppStrings from '../../constants/AppStrings';
 import ChartComponent from '../../components/ChartComponent';
-import Ionicons from 'react-native-vector-icons/Ionicons'; // Import Ionicons
 import {ButtonTypes} from '../../components/ButtonComponent';
 import MapBoxComponent from '../../components/MapBoxComponent';
 import {useDispatch, useSelector} from 'react-redux';
 import {fetchListOfCustomerAsync} from '../../redux/customerAction/action';
 import LoaderComponent from '../../components/LoaderComponent';
 
-// const data = [
-//   {
-//     id: 1,
-//     amount: 2000,
-//     title: 'Total Customer',
-//     icon: 'people-outline', // Ionicons icon name
-//   },
-//   {
-//     id: 2,
-//     amount: 3000,
-//     title: 'Retailer Customer',
-//     icon: 'cart-outline', // Ionicons icon name
-//   },
-//   {
-//     id: 3,
-//     amount: 5000,
-//     title: 'Remaining Fix Stock',
-//     icon: 'cube-outline', // Ionicons icon name
-//   },
-//   {
-//     id: 4,
-//     amount: 8000,
-//     title: 'Remaining Var Stock',
-//     icon: 'layers-outline', // Ionicons icon name
-//   },
-// ];
+// Get screen dimensions
+const {width, height} = Dimensions.get('window');
+
 const DashboardScreen = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
   const theme = useSelector(state => state.themeReducer);
   const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
     useSelector(state => state.customerReducers);
+
   useEffect(() => {
     dispatch(fetchListOfCustomerAsync());
   }, [dispatch]);
@@ -62,10 +38,11 @@ const DashboardScreen = () => {
       navigation.navigate('Map');
     } catch (error) {}
   };
+
   return (
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false} overScrollMode="never">
-        <View style={styles.body}>
+        <View style={styles.header}>
           <TouchableOpacity>
             <AppIcons.icProfile width={40} height={40} />
           </TouchableOpacity>
@@ -74,36 +51,13 @@ const DashboardScreen = () => {
           </TouchableOpacity>
         </View>
         <Text style={styles.newTextStyle}>{AppStrings.overview}</Text>
-        <View
-          style={{
-            flexWrap: 'wrap',
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            marginTop: 20,
-            paddingRight: 10,
-            paddingLeft: 5,
-          }}>
+        <View style={styles.cardContainer}>
           {listOfCustomer.map(item => {
             return (
-              <View
-                key={item.customer_id.toString()}
-                style={{width: '50%', marginVertical: 5}}>
-                <View style={styles.bodyContainer}>
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      justifyContent: 'flex-start',
-                      alignItems: 'center',
-                    }}>
-                    <Text
-                      style={[
-                        styles.cardTextStyle,
-                        {fontWeight: 'bold', fontSize: 22},
-                      ]}>
-                      {item.customer_name}
-                    </Text>
-                  </View>
-                  <Text style={styles.cardTextStyle}>
+              <View key={item.customer_id.toString()} style={styles.card}>
+                <View style={styles.cardContent}>
+                  <Text style={styles.customerName}>{item.customer_name}</Text>
+                  <Text style={styles.customerBalance}>
                     Balance: {item.customer_balance}
                   </Text>
                 </View>
@@ -111,7 +65,7 @@ const DashboardScreen = () => {
             );
           })}
         </View>
-        <View style={{marginTop: 30}}>
+        <View style={styles.buttonContainer}>
           <ButtonTypes
             style={styles.btnStyle}
             text={'MAP'}
@@ -119,56 +73,39 @@ const DashboardScreen = () => {
             icon={AppIcons.icMap}
             onPress={handleMap}
           />
+          <View
+            style={{
+              flex: 1,
+              backgroundColor: AppColors.gray,
+              marginTop: 16,
+            }}>
+            {/* <MapBoxComponent style={styles.mapStyle} /> */}
+          </View>
         </View>
-        <View style={{marginTop: 30}}>
+        <View style={styles.buttonContainer}>
           <ButtonTypes
             style={styles.btnStyle}
             text={AppStrings.statistics}
             btnLabelStyle={styles.btnText}
             icon={AppIcons.icState}
-            // onPress={navigation.navigate('Map')}
           />
         </View>
-
-        <View style={{paddingTop: 20}} />
-        <View style={styles.chartBoxStyle}>
-          <View
-            style={[{flexDirection: 'row', justifyContent: 'space-between'}]}>
-            <Text style={[styles.cardTextStyle, {color: AppColors.black}]}>
-              {AppStrings.statistics}
-            </Text>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <View
-                style={{
-                  borderRadius: 5,
-                  backgroundColor: AppColors.red,
-                  width: 10,
-                  height: 10,
-                  marginRight: 10,
-                }}
-              />
-              <Text style={styles.salesTextStyle}>Sales</Text>
-              <View
-                style={{
-                  borderRadius: 5,
-                  backgroundColor: AppColors.secondary,
-                  width: 10,
-                  height: 10,
-                  marginRight: 10,
-                }}
-              />
-              <Text style={styles.salesTextStyle}>Returns</Text>
-            </View>
+        <View style={styles.chartLegend}>
+          <Text
+            style={{color: AppColors.black, fontSize: 15, fontWeight: '400'}}>
+            {AppStrings.statistics}
+          </Text>
+          <View style={styles.legendItem}>
+            <View style={styles.legendSales} />
+            <Text style={styles.salesTextStyle}>Sales</Text>
           </View>
-
-          <View style={{paddingTop: 20}}>
-            <ChartComponent />
+          <View style={styles.legendItem}>
+            <View style={styles.legendReturns} />
+            <Text style={styles.salesTextStyle}>Returns</Text>
           </View>
+        </View>
+        <View style={styles.chartContainer}>
+          <ChartComponent />
         </View>
       </ScrollView>
       <LoaderComponent
@@ -186,69 +123,110 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: AppColors.white,
+    paddingHorizontal: width * 0.05,
   },
-  body: {
+  header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    margin: 20,
   },
   newTextStyle: {
     fontWeight: 'bold',
     color: AppColors.secondary,
-    fontSize: 25,
+    fontSize: width * 0.065,
     letterSpacing: 0.5,
-    marginHorizontal: 20,
+    marginTop: 15,
   },
-  bodyContainer: {
+  cardContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    marginTop: 15,
+  },
+  card: {
+    width: '48%',
     backgroundColor: AppColors.secondary,
     borderRadius: 10,
-    paddingHorizontal: 10,
-    width: 180,
-    height: 100,
+    padding: 10,
+    height: height * 0.1,
+    marginBottom: height * 0.02,
+  },
+  cardContent: {
     justifyContent: 'center',
-    elevation: 5,
-    left: 5,
+    alignItems: 'flex-start',
   },
-
-  cardTextStyle: {
-    fontSize: 15,
+  customerName: {
     fontWeight: 'bold',
+    fontSize: width * 0.05,
     color: AppColors.white,
-    paddingVertical: 5,
   },
-  textStyleCard: {
-    position: 'absolute',
-    bottom: 10,
-    right: 10,
-    flexDirection: 'row',
-    backgroundColor: '#E53636',
-    alignItems: 'center',
-    paddingHorizontal: 5,
-    borderRadius: 5,
+  customerBalance: {
+    fontSize: width * 0.04,
+    color: AppColors.white,
   },
-  chartBoxStyle: {
-    backgroundColor: AppColors.white,
-    borderRadius: 5,
-    paddingTop: 10,
-    paddingLeft: 10,
-    marginLeft: 5,
-  },
-  salesTextStyle: {
-    marginRight: 20,
+  buttonContainer: {
+    marginTop: height * 0.03,
   },
   btnStyle: {
-    width: 370,
+    width: '100%',
     borderRadius: 10,
     backgroundColor: '#F6ECEC',
     elevation: 5,
+    paddingVertical: height * 0.02,
     paddingHorizontal: 10,
   },
-
   btnText: {
     color: AppColors.black,
-    fontSize: 20,
+    fontSize: width * 0.05,
     fontWeight: '700',
-    paddingHorizontal: 10,
+  },
+  chartBoxStyle: {
+    marginTop: height * 0.04,
+    backgroundColor: AppColors.white,
+    borderRadius: 5,
+    padding: 10,
+  },
+  chartHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  chartLegend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 10,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 10,
+  },
+  legendSales: {
+    backgroundColor: AppColors.red,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 5,
+  },
+  legendReturns: {
+    backgroundColor: AppColors.secondary,
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 5,
+  },
+  salesTextStyle: {
+    fontSize: width * 0.04,
+    color: AppColors.black,
+  },
+  chartContainer: {
+    marginTop: 20,
+  },
+  mapStyle: {
+    width: '100%',
+    height: height * 0.3,
+    borderRadius: 10,
+    elevation: 5,
   },
 });

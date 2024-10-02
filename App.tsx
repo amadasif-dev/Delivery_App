@@ -1,18 +1,18 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import StackNavigation from './src/mainNavigation/StackNavigation';
 import {NavigationContainer} from '@react-navigation/native';
 import {
   initialWindowMetrics,
   SafeAreaProvider,
-  SafeAreaView,
 } from 'react-native-safe-area-context';
-import {Platform, StatusBar, StyleSheet, Text, View} from 'react-native';
-import AppColors from './src/theme/AppColors';
-import {useSelector} from 'react-redux';
-import MapBoxComponent from './src/components/MapBoxComponent';
+import {StyleSheet} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import Mapbox from '@rnmapbox/maps';
+Mapbox.setAccessToken(
+  'pk.eyJ1IjoidGVjaGFjdXJhY2N5IiwiYSI6ImNtMWtrcWtkZjFiaXMyaXM4dGgwanlhZm4ifQ.C3IAsmR7MZKAH7NE74qhQg',
+);
+Mapbox.setTelemetryEnabled(false);
 
-// const STYLES = ['default', 'dark-content', 'light-content'];
 const App = () => {
   // const [statusBarStyle, setStatusBarStyle] = useState(STYLES[1]);
 

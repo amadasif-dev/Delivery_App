@@ -1,90 +1,188 @@
+import {StyleSheet, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
-import {StyleSheet, View, TouchableOpacity, Text, Image} from 'react-native';
-import MapboxGl, {
+import {
+  MapView,
   Camera,
   LocationPuck,
-  ShapeSource,
   SymbolLayer,
+  Images,
+  ShapeSource,
+  CircleLayer,
+  LineLayer,
+  UserLocation,
+  PointAnnotation,
 } from '@rnmapbox/maps';
 import Geolocation from '@react-native-community/geolocation';
-import AppIcons from '../constants/AppIcons';
-import {featureCollection, point} from '@turf/helpers';
-import AppImages from '../constants/AppImages';
-// import scooters from '../LocationData/scooters.json';
-// Set your Mapbox access token
-MapboxGl.setAccessToken(
-  'pk.eyJ1IjoidGVjaGFjdXJhY2N5IiwiYSI6ImNtMTh6OGMxNDE4NzgyanNjYTBncG1rYXUifQ.jg2tyHZoUAGNTBsP1em5dA',
-);
+import {useDispatch, useSelector} from 'react-redux';
+import {featureCollection, point, points} from '@turf/helpers';
+import {fetchListOfCustomerAsync} from '../redux/customerAction/action';
+import LoaderComponent from './LoaderComponent';
+import AppColors from '../theme/AppColors';
+import data from '../LocationData/data.json';
+import {fetchRoute} from '../redux/MapBoxAction/action';
+import routePath from '../LocationData/route.json';
 
-// Disable telemetry
-MapboxGl.setTelemetryEnabled(false);
+const MapBoxComponent = props => {
+  const {style} = props;
+  const dispatch = useDispatch();
+  const [currentLocation, setCurrentLocation] = useState([]);
 
-const MapBoxComponent = () => {
-  // const points = scooters.map(scooter => point([scooter.long, scooter.lat]));
-  // const featureData = featureCollection([point]);
-  // const [currentLocation, setCurrentLocation] = useState([
-  //   67.124374, 24.924138,
-  // ]); // Default coordinates (Karachi)
-  const [zoomLevel, setZoomLevel] = useState(13); // Initial zoom level
+  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
+    useSelector(state => state.customerReducers);
+  const {pathRoute} = useSelector(state => state.routeReducer);
+  console.log('payload: ', pathRoute);
 
-  // Get current location
+  const customerLocation = featureCollection(
+    data.map(customer =>
+      point([customer.lon, customer.lat], {customerLocation: customer}),
+    ),
+  );
+
+  const location = customerLocation.features.map(x => x.geometry.coordinates);
+
+  console.log('location', location);
+  console.log('currentLocation', currentLocation);
+
   useEffect(() => {
+    try {
+      dispatch(fetchListOfCustomerAsync());
+      if (currentLocation.length > 0) {
+        console.log('Current Location updated:', currentLocation);
+      }
+    } catch (error) {
+      console.log('fetchListOfCustomerAsync', error);
+    }
+  }, [dispatch]);
+ 
+  useEffect(() => { 
+    userCurrentLocation();
+  }, []);
+
+  // useEffect(() => {
+  //   if (currentLocation || location !== null) {
+  //     dispatch(fetchRoute(currentLocation, location));
+  //   }
+  // }, [dispatch]); 
+
+  const userCurrentLocation = () => {
     Geolocation.getCurrentPosition(
       position => {
         const {latitude, longitude} = position.coords;
         setCurrentLocation([longitude, latitude]);
       },
-      error => console.log('Error getting location: ', error),
-      {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
+      error => {
+        console.error('Error getting location:', error.message);
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            console.error(
+              'Permission denied. Please enable location services.',
+            );
+            break;
+          case error.POSITION_UNAVAILABLE:
+            console.error('Position unavailable. Please try again later.');
+            break;
+          case error.TIMEOUT:
+            console.error('Timeout. Please try again.');
+            break;
+          default:
+            console.error('Error getting location:', error);
+        }
+      },
+      {enableHighAccuracy: false, timeout: 15000, maximumAge: 10000},
     );
-  }, []);
-
-  // Function to handle zoom in
-  const zoomIn = () => {
-    setZoomLevel(prevZoom => Math.min(prevZoom + 1, 20)); // Maximum zoom level is 20
-  };
-
-  // Function to handle zoom out
-  const zoomOut = () => {
-    setZoomLevel(prevZoom => Math.max(prevZoom - 1, 2)); // Minimum zoom level is 2
   };
 
   return (
-    <View style={styles.container}>
-      <MapboxGl.MapView
-        style={styles.map}
-        zoomEnabled={true}
-        styleURL="mapbox://styles/mapbox/navigation-day-v1"
-        rotateEnabled={true}>
-        {/* Camera to focus on the current location and zoom level */}
+    <View style={{flex: 1}}>
+      <MapView
+        style={[styles.mapStyle, style && {...style}]}
+        styleURL="mapbox://styles/mapbox/streets-v11">
         <Camera
-          followZoomLevel={5}
-          centerCoordinate={currentLocation}
-          pitch={0}
-          animationMode={'flyTo'}
-          animationDuration={2000}
+          followZoomLevel={13}
           followUserLocation
+          centerCoordinate={currentLocation}
+          zoomLevel={15}
+          pitch={60}
         />
         <LocationPuck
-          puckBearing="heading"
-          puckBearingEnabled
           pulsing={{isEnabled: true}}
+          puckBearingEnabled
+          puckBearing="heading"
         />
-        <ShapeSource id="scooters" shape={featureData}>
-          <SymbolLayer id="pin" />
-          <Image source={AppImages.imgPin} style={styles.imgStyle} />
-        </ShapeSource>
-      </MapboxGl.MapView>
+        <UserLocation
+          androidRenderMode="gps"
+          animated={true}
+          showsUserHeadingIndicator={true}
+        />
+        <ShapeSource id="customers" shape={customerLocation} cluster>
+          <SymbolLayer
+            id="clusters_count"
+            filter={['!', ['has', 'point_count']]}
+            style={{
+              textField: ['get', 'point_count'],
+              textSize: 18,
+              textColor: AppColors.white,
+              textPitchAlignment: 'map',
+            }}
+          />
+          <CircleLayer
+            id="clusters"
+            belowLayerID="clusters_count"
+            filter={['has', 'point_count']}
+            style={{
+              circlePitchAlignment: 'map',
+              circleColor: AppColors.red,
+              circleRadius: 12,
+              circleOpacity: 0.7,
+              circleStrokeWidth: 2,
+              circleStrokeColor: AppColors.white,
+            }}
+          />
 
-      {/* Zoom controls */}
-      <View style={styles.zoomControls}>
-        <TouchableOpacity style={styles.zoomButton} onPress={zoomIn}>
-          <Text style={styles.zoomText}>+</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.zoomButton} onPress={zoomOut}>
-          <Text style={styles.zoomText}>-</Text>
-        </TouchableOpacity>
-      </View>
+          <SymbolLayer
+            id="customer-icon"
+            style={{
+              iconImage: 'pin',
+              iconSize: 0.1,
+              iconAllowOverlap: true,
+              iconAnchor: 'bottom',
+            }}
+          />
+        </ShapeSource>
+        {pathRoute && (
+          <ShapeSource
+            id="routeSource"
+            lineMetrics={true}
+            shape={{
+              type: 'Feature',
+              geometry: {
+                type: 'LineString',
+                coordinates: pathRoute,
+              },
+            }}>
+            <LineLayer
+              id="routeLineLayer"
+              style={{
+                lineColor: AppColors.red,
+                lineCap: 'round',
+                lineJoin: 'round',
+                lineWidth: 4,
+              }}
+            />
+          </ShapeSource>
+        )}
+
+        <Images
+          images={{
+            pin: require('../assets/images/pin.png'),
+          }}
+        />
+      </MapView>
+      <LoaderComponent
+        isLoading={listOfCustomerLoading}
+        color={AppColors.secondary}
+        size={45}
+      />
     </View>
   );
 };
@@ -92,36 +190,15 @@ const MapBoxComponent = () => {
 export default MapBoxComponent;
 
 const styles = StyleSheet.create({
-  // container: {
-  //   flex: 1,
-  //   justifyContent: 'center',
-  //   alignItems: 'center',
-  // },
-  map: {
-    width: '100%',
-    height: '100%',
+  pointMarker: {
+    width: 10,
+    height: 10,
+    backgroundColor: AppColors.black,
+    borderRadius: 50,
+    borderColor: '#FFF',
+    borderWidth: 2,
   },
-  zoomControls: {
-    position: 'absolute',
-    bottom: 20,
-    right: 20,
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  zoomButton: {
-    backgroundColor: '#fff',
-    padding: 10,
-    marginBottom: 10,
-    borderRadius: 5,
-    elevation: 3,
-  },
-  zoomText: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#000',
-  },
-  imgStyle: {
-    width: 100,
-    height: 100,
+  mapStyle: {
+    flex: 1,
   },
 });
