@@ -11,6 +11,8 @@ buildscript {
         supportLibVersion = "28.0.0"
         // MapBox
         RNMapboxMapsVersion = '11.4.1'
+        //google Map
+        // googlePlayServicesVersion = "18.0.1"
     }
     repositories {
         google()

@@ -1,10 +1,10 @@
 module.exports = {
   project: {
-    ios: {
-      automaticPodsInstallation: true,
-    },
-    assets: ['./src/assets/fonts/'],
+    ios: {},
+    android: {},
   },
+  assets: ['./assets/fonts/'],
+
   dependencies: {
     'react-native-sqlite-storage': {
       platforms: {

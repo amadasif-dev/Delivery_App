@@ -5,9 +5,10 @@ import {
   initialWindowMetrics,
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
-import {StyleSheet} from 'react-native';
+import {StyleSheet, Text, View} from 'react-native';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import Mapbox from '@rnmapbox/maps';
+import MapView, {PROVIDER_GOOGLE} from 'react-native-maps';
 Mapbox.setAccessToken(
   'pk.eyJ1IjoidGVjaGFjdXJhY2N5IiwiYSI6ImNtMWtrcWtkZjFiaXMyaXM4dGgwanlhZm4ifQ.C3IAsmR7MZKAH7NE74qhQg',
 );
@@ -24,6 +25,7 @@ const App = () => {
         </NavigationContainer>
       </GestureHandlerRootView>
     </SafeAreaProvider>
+ 
   );
 };
 
@@ -33,4 +35,5 @@ const styles = StyleSheet.create({
   //   backgroundColor: 'black',
   //   paddingTop: Platform.OS === 'android' ? 25 : 0,
   // },
+ 
 });

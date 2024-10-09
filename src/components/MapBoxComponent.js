@@ -10,7 +10,6 @@ import {
   CircleLayer,
   LineLayer,
   UserLocation,
-  PointAnnotation,
 } from '@rnmapbox/maps';
 import Geolocation from '@react-native-community/geolocation';
 import {useDispatch, useSelector} from 'react-redux';

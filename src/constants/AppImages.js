@@ -12,4 +12,5 @@ export default AppImages = {
   imgFixStock: require('../assets/images/imgFixStock.png'),
   imgRvS: require('../assets/images/imgRvS.png'),
   imgPin: require('../assets/images/pin.png'),
+  imgShop: require('../assets/images/shop.png'),
 };

@@ -7,6 +7,8 @@ import DashboardScreen from '../screen/Dashboard/DashboardScreen';
 import {useSelector} from 'react-redux';
 import RetailerList from '../screen/retailer/RetailerList';
 import AppColors from '../theme/AppColors';
+import OrderScreen from '../screen/orderScreen/OrderScreen';
+import ProfileScreen from '../screen/profile/ProfileScreen';
 
 const BottomTab = createBottomTabNavigator();
 
@@ -16,9 +18,11 @@ const BottomNavigation = () => {
     <BottomTab.Navigator
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: '#E99393',
-          height: 70,
+          backgroundColor: AppColors.secondary,
+          height: 80,
           justifyContent: 'center',
+          borderTopLeftRadius: 10,
+          borderTopRightRadius: 10,
         },
         tabBarShowLabel: false,
       }}>
@@ -56,9 +60,41 @@ const BottomNavigation = () => {
           headerTintColor: theme.textColor,
           tabBarIcon: ({focused}) =>
             focused ? (
+              <AppIcons.icRetailerWhite width={30} height={32} />
+            ) : (
+              <AppIcons.icRetailer width={30} height={32} />
+            ),
+        }}
+      />
+      <BottomTab.Screen
+        name={AppRouts.orderScreen}
+        component={OrderScreen}
+        options={{
+          headerShown: false,
+          title: 'Order',
+          headerTitleStyle: {fontWeight: 'bold', color: AppColors.white},
+          headerTintColor: theme.textColor,
+          tabBarIcon: ({focused}) =>
+            focused ? (
               <AppIcons.icOrderWhite width={30} height={32} />
             ) : (
               <AppIcons.icOrder width={30} height={32} />
+            ),
+        }}
+      />
+      <BottomTab.Screen
+        name={AppRouts.profileScreen}
+        component={ProfileScreen}
+        options={{
+          headerShown: false,
+          title: 'Order',
+          headerTitleStyle: {fontWeight: 'bold', color: AppColors.white},
+          headerTintColor: theme.textColor,
+          tabBarIcon: ({focused}) =>
+            focused ? (
+              <AppIcons.icProfile width={30} height={32} />
+            ) : (
+              <AppIcons.icProfileDeActive width={30} height={32} />
             ),
         }}
       />

@@ -19,9 +19,12 @@ import {ButtonTypes} from '../../components/ButtonComponent';
 import AppIcons from '../../constants/AppIcons';
 import AppRouts from '../../constants/AppRouts';
 import {useSelector} from 'react-redux';
+import LoaderComponent from '../../components/LoaderComponent';
 
 const LoginScreen = () => {
   const theme = useSelector(state => state.themeReducer);
+  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
+    useSelector(state => state.customerReducers);
   const navigation = useNavigation();
   const [error, setError] = useState(null);
 
@@ -138,7 +141,11 @@ const LoginScreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* <LoaderComponent isLoading={loader} color={AppColor.primary} size={45} /> */}
+      {/* <LoaderComponent
+        isLoading={listOfCustomerLoading}
+        color={AppColors.secondary}
+        size={45}
+      /> */}
     </ScrollView>
   );
 };
@@ -160,12 +167,12 @@ const styles = StyleSheet.create({
     width: 280,
   },
   sigInStyles: {
-    color: '#DD8181',
+    color: AppColors.secondary,
     fontSize: 24,
-    elevation: 5,
     letterSpacing: 0.5,
-    bottom: 30,
-    fontFamily: AppFonts.Bold,
+    bottom: 28,
+    // fontFamily: AppFonts.Bold,
+    fontWeight: '600',
   },
   fieldTextStyle: {
     fontSize: 14,
@@ -174,15 +181,17 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   emailBoxStyle: {
-    backgroundColor: '#F6ECEC',
+    backgroundColor: AppColors.lightBlue,
+    width: 320,
     borderRadius: 10,
     flexDirection: 'row',
     paddingHorizontal: 15,
     marginTop: 10,
-    elevation:5
+    elevation: 3,
   },
   emailText: {
     paddingHorizontal: 7,
+    color: AppColors.black,
   },
   iconStyle: {
     width: 20,
@@ -199,9 +208,9 @@ const styles = StyleSheet.create({
   },
 
   btnStyle: {
-    width: 370,
+    width: 320,
     borderRadius: 10,
-    backgroundColor: '#E99393',
+    backgroundColor: AppColors.secondary,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 5,
@@ -211,6 +220,7 @@ const styles = StyleSheet.create({
     color: AppColors.white,
     fontSize: 20,
     fontWeight: '700',
+    textAlign: 'center',
   },
   textStyle: {
     color: AppColors.black,

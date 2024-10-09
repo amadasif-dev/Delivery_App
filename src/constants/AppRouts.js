@@ -10,5 +10,7 @@ const AppRouts = {
   salesOrderList: 'SalesOrderList',
   addUsersScreen: 'AddUsersScreen',
   forgotScreen: 'ForgotScreen',
+  orderScreen: 'OrderScreen',
+  profileScreen: 'ProfileScreen',
 };
 export default AppRouts;

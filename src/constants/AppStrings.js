@@ -5,10 +5,10 @@ const AppStrings = {
   password: 'Password',
   forgot: 'Forgot Password',
   sigIn: 'SIGN IN',
-  anAccount: 'Dont have an Account ?',
+  anAccount: 'Dont have an Account?',
   reset: ' Reset',
   Password: 'Password',
-  forgotPassword: 'Forgot Password ?',
+  forgotPassword: 'Forgot Password?',
   confirmPassword: 'Confirm Password',
   firstname: 'Firstname',
   lastName: 'Lastname',
@@ -32,5 +32,6 @@ const AppStrings = {
   date: 'Date:',
   statistics: 'Statistics',
   overview: 'Overview',
+  invoiceDetails: 'Invoice Details ',
 };
 export default AppStrings;
