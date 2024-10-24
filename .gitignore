@@ -69,7 +69,7 @@ yarn-error.log
 /coverage
 
 # build release
-android/app/build/outputs/apk/release/app-release.apk
+android/app/release/
 
 # Mapbox API key
 
