@@ -1,4 +1,5 @@
 import {
+  Dimensions,
   Image,
   ScrollView,
   StyleSheet,
@@ -22,6 +23,8 @@ import {ButtonTypes} from '../../components/ButtonComponent';
 import AppIcons from '../../constants/AppIcons';
 import AppRouts from '../../constants/AppRouts';
 import {useSelector} from 'react-redux';
+
+const {width, height} = Dimensions.get('screen');
 
 const ForgotScreen = () => {
   const theme = useSelector(state => state.themeReducer);
@@ -205,7 +208,7 @@ const styles = StyleSheet.create({
   },
 
   btnStyle: {
-    width: 320,
+    width: width * 0.9,
     borderRadius: 10,
     backgroundColor: AppColors.secondary,
     justifyContent: 'center',

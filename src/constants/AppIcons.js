@@ -14,6 +14,7 @@ import icProfile from '../assets/icons/icProfile.svg';
 import icProfileDeActive from '../assets/icons/icProfileDeActive.svg';
 import icMenuSideBar from '../assets/icons/icMenuSideBar.svg';
 import icArrowRight from '../assets/icons/icArrowRight.svg';
+import icArrowRightBlack from '../assets/icons/icRightBlack.svg';
 import icEmail from '../assets/icons/icEmail.svg';
 import icDashboard from '../assets/icons/icDashboard.svg';
 import icDashboardUnactive from '../assets/icons/icDashboardUnactive.svg';
@@ -48,6 +49,7 @@ const AppIcons = {
   icStock,
   icPBL,
   icArrowLeft,
+  icArrowRightBlack,
   icDate,
   icOrder,
   icOrderWhite,

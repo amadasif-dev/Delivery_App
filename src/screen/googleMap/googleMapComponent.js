@@ -22,6 +22,7 @@ import LoaderComponent from '../../components/LoaderComponent';
 import AppColors from '../../theme/AppColors';
 import data from '../../LocationData/data.json';
 import {fetchRoute} from '../../redux/MapBoxAction/action';
+import MapViewDirections from 'react-native-maps-directions';
 
 const GoogleMapComponent = props => {
   const {style, mapStyle} = props;
@@ -169,6 +170,11 @@ const GoogleMapComponent = props => {
             lineDashPattern={[1]}
           />
         )}
+        <MapViewDirections
+          origin={isLocation || defaultLocation}
+          destination={listOfCustomer[0]}
+          apikey={'AIzaSyCaCSJ0BZItSyXqBv8vpD1N4WBffJeKhLQ'}
+        />
       </MapView>
 
       {/* Show loader when fetching customers */}

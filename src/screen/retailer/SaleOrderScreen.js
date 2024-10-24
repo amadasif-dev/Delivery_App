@@ -29,7 +29,7 @@ const SaleOrderscreen = () => {
     }
   };
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{backgroundColor: theme.backgroundColor}]}>
       {items.sale_order && items.sale_order.length > 0 ? (
         items.sale_order.map(x => {
           return (
@@ -113,5 +113,6 @@ const styles = StyleSheet.create({
     marginRight: 20,
     marginLeft: 20,
     marginTop: 20,
+    overflow: 'hidden',
   },
 });

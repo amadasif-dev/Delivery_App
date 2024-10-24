@@ -1,39 +1,31 @@
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import AppColors from '../theme/AppColors';
+import { useDispatch, useSelector } from 'react-redux';
 
-const CustomTabBar = ({state, descriptors, navigation}) => {
+const CustomTabBar = ({state, descriptors}) => {
+  const theme = useSelector(state => state.themeReducer);
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{backgroundColor: theme.backgroundColor}]}>
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
-        const isFocused = state.index === index;
-
-        const onPress = () => {
-          const event = navigation.emit({
-            target: route.key,
-            canPreventDefault: true,
-          });
-
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
-          }
-        };
+        const label = options.title || route.name;
 
         return (
-          <TouchableOpacity key={index} onPress={onPress} style={styles.tab}>
+          <View key={route.key} style={styles.tabItem}>
             <Text
               style={[
-                styles.textStyle,
-                {color: isFocused ? AppColors.secondary : AppColors.gray},
+                styles.tabText,
+                {
+                  color:
+                    state.index === index
+                      ? AppColors.secondary
+                      : AppColors.gray,
+                },
               ]}>
-              {options.tabBarLabel !== undefined
-                ? options.tabBarLabel
-                : options.title !== undefined
-                ? options.title
-                : route.name}
+              {label}
             </Text>
-          </TouchableOpacity>
+          </View>
         );
       })}
 

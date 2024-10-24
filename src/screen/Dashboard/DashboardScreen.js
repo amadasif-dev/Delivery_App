@@ -39,11 +39,11 @@ const DashboardScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         overScrollMode="never"
-        style={{marginTop: 20}}>
+        style={{marginTop: 20, marginBottom: 20}}>
         <View style={styles.header}>
           <TouchableOpacity>
             <AppIcons.custProfile width={50} height={50} />
@@ -52,7 +52,9 @@ const DashboardScreen = () => {
             <AppIcons.icNotification width={30} height={30} />
           </TouchableOpacity>
         </View>
-        <Text style={styles.newTextStyle}>{AppStrings.overview}</Text>
+        <Text style={[styles.newTextStyle, {color: theme.textColor}]}>
+          {AppStrings.overview}
+        </Text>
         <View style={styles.cardContainer}>
           <View style={styles.card}>
             <View style={{flexDirection: 'row'}}>
@@ -109,20 +111,7 @@ const DashboardScreen = () => {
             // subtext={'View'}
           />
         </View>
-        <View style={styles.chartLegend}>
-          <Text
-            style={{color: AppColors.black, fontSize: 15, fontWeight: '400'}}>
-            {AppStrings.statistics}
-          </Text>
-          <View style={styles.legendItem}>
-            <View style={styles.legendSales} />
-            <Text style={styles.salesTextStyle}>Sales</Text>
-          </View>
-          <View style={styles.legendItem}>
-            <View style={styles.legendReturns} />
-            <Text style={styles.salesTextStyle}>Returns</Text>
-          </View>
-        </View>
+
         <View style={styles.chartContainer}>
           <ChartComponent />
         </View>
@@ -163,7 +152,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   card: {
-    width: 158,
+    width: '48%',
     backgroundColor: AppColors.secondary,
     borderRadius: 10,
     padding: 15,
@@ -245,11 +234,6 @@ const styles = StyleSheet.create({
   chartContainer: {
     marginTop: 20,
   },
-  // mapStyleContainer: {
-  //   ...StyleSheet.absoluteFillObject,
-  //   alignItems: 'center',
-  //   flex: 1,
-  // },
   mapStyle: {
     width: '100%',
     height: height * 0.3,

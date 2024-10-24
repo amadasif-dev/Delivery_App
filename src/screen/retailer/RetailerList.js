@@ -46,11 +46,11 @@ const RetailerList = () => {
   const renderItems = ({item}) => {
     return (
       <TouchableOpacity
-        style={[styles.bodyContainer, {}]}
+        style={[styles.bodyContainer]}
         onPress={() => handleRetailerDetails({item})}>
         <View style={{flexDirection: 'row'}}>
           <View style={{flex: 1}}>
-            <Text style={[styles.cardText, {color: theme.textColor}]}>
+            <Text style={[styles.cardText]}>
               {item.customer_name}
             </Text>
             <View
@@ -93,8 +93,10 @@ const RetailerList = () => {
     );
   };
   return (
-    <View style={[styles.container]}>
-      <Text style={styles.RetailersStyle}>Retailers List </Text>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
+      <Text style={[styles.RetailersStyle, {color: theme.textColor}]}>
+        Retailers List{' '}
+      </Text>
       <FlatList
         data={listOfCustomer}
         renderItem={renderItems}
@@ -135,7 +137,7 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.lightBlue,
     borderRadius: 10,
     justifyContent: 'center',
-    alignItems: 'center', 
+    alignItems: 'center',
     paddingVertical: 15,
     paddingHorizontal: 10,
     elevation: 1,

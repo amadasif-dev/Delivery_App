@@ -21,10 +21,10 @@ const CustomDrawer = props => {
             styles.backgroundStyle,
             {backgroundColor: theme.cardBoxColor},
           ]}>
-          <AppIcons.icProfile width={60} height={60} />
+          <AppIcons.custProfile width={60} height={60} />
           <View style={{paddingHorizontal: 10, marginTop: 5}}>
             <Text style={[styles.textStyle, {color: theme.textColor}]}>
-              Amad asif
+              Test
             </Text>
             <Text style={{color: AppColors.black}}>test@test.com</Text>
           </View>

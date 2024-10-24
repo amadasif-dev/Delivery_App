@@ -40,18 +40,15 @@ const Settings = () => {
   };
   const renderItems = ({item}) => {
     return (
-      <TouchableOpacity
-        style={[styles.bodyContainer, {backgroundColor: theme.cardBoxColor}]}>
+      <TouchableOpacity style={[styles.bodyContainer]}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <TouchableOpacity>
-            <Text style={[styles.cardText, {color: theme.textColor}]}>
-              {item.title}
-            </Text>
+            <Text style={[styles.cardText]}>{item.title}</Text>
           </TouchableOpacity>
           {theme.mode === 'light' ? (
-            <AppIcons.icArrowRight />
+            <AppIcons.icArrowRightBlack />
           ) : (
-            <AppIcons.icArrowRightWhite />
+            <AppIcons.icArrowRightBlack />
           )}
         </View>
       </TouchableOpacity>
@@ -66,14 +63,11 @@ const Settings = () => {
           keyExtractor={items => items.id.toString()}
         />
       </View>
-      <View
-        style={[styles.bodyContainer, {backgroundColor: theme.cardBoxColor}]}>
+      <View style={[styles.bodyContainer]}>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-          <Text style={[styles.cardText, {color: theme.textColor}]}>
-            Change Theme
-          </Text>
+          <Text style={[styles.cardText]}>Change Theme</Text>
           <Switch
-            trackColor={{false: '#8E6CEF', true: AppColors.white}}
+            trackColor={{false: AppColors.white, true: AppColors.secondary}}
             thumbColor={isEnabled ? AppColors.black : AppColors.black}
             ios_backgroundColor={AppColors.red}
             onValueChange={toggleSwitch}

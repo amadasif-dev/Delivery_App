@@ -6,12 +6,14 @@ import AppColors from '../theme/AppColors';
 import {TouchableOpacity} from 'react-native-gesture-handler';
 import CustomTabBar from './CustomTopTabBar';
 import SaleOrderScreen from '../screen/retailer/SaleOrderScreen';
+import {useSelector} from 'react-redux';
 
 const Tab = createMaterialTopTabNavigator();
 
 const TopTabNavigation = () => {
+  const theme = useSelector(state => state.themeReducer);
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{backgroundColor: theme.backgroundColor}]}>
       <View
         style={{
           flexDirection: 'row',
@@ -21,7 +23,7 @@ const TopTabNavigation = () => {
           marginRight: 20,
           marginLeft: 20,
         }}>
-        <Text style={[styles.cardText]}>Retailers Activity</Text>
+        <Text style={[styles.cardText,{color: theme.textColor}]}>Retailers Activity</Text>
         <TouchableOpacity>
           <Text
             style={[
@@ -39,20 +41,21 @@ const TopTabNavigation = () => {
         screenOptions={{
           headerShown: false,
           swipeEnabled: true,
-        }}
-        screenListeners={({navigation, route}) => ({
-          tabPress: e => {
-            if (route.name === 'OpenInvoice') {
-              navigation.navigate('OpenInvoice');
-              e.preventDefault();
-            }
-          },
-        })}>
+          tabBarActiveTintColor: AppColors.secondary,
+          tabBarInactiveTintColor: AppColors.gray,
+          tabBarPressColor: 'transparent',
+          tabBarStyle: {elevation: 0, shadowOpacity: 0},
+        }}>
         <Tab.Screen
           name="SaleOrderScreen"
           component={SaleOrderScreen}
           options={{
             title: 'Sale Orders',
+          }}
+          listeners={{
+            tabPress: e => {
+              e.preventDefault();
+            },
           }}
         />
         <Tab.Screen
@@ -60,6 +63,11 @@ const TopTabNavigation = () => {
           component={OpenInvoiceScreen}
           options={{
             title: 'Open Invoices',
+          }}
+          listeners={{
+            tabPress: e => {
+              e.preventDefault();
+            },
           }}
         />
       </Tab.Navigator>

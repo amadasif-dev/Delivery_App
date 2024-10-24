@@ -5,6 +5,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Dimensions,
 } from 'react-native';
 import React, {useState} from 'react';
 import AppColors from '../../theme/AppColors';
@@ -19,12 +20,12 @@ import {ButtonTypes} from '../../components/ButtonComponent';
 import AppIcons from '../../constants/AppIcons';
 import AppRouts from '../../constants/AppRouts';
 import {useSelector} from 'react-redux';
-import LoaderComponent from '../../components/LoaderComponent';
+
+// Get device screen width and height
+const {width, height} = Dimensions.get('screen');
 
 const LoginScreen = () => {
   const theme = useSelector(state => state.themeReducer);
-  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
-    useSelector(state => state.customerReducers);
   const navigation = useNavigation();
   const [error, setError] = useState(null);
 
@@ -39,7 +40,7 @@ const LoginScreen = () => {
     try {
       navigation.navigate(AppRouts.forgotScreen);
     } catch (error) {
-      console.log('Naviagtion Error', error);
+      console.log('Navigation Error', error);
     }
   };
 
@@ -48,7 +49,11 @@ const LoginScreen = () => {
       style={[styles.container, {backgroundColor: theme.backgroundColor}]}
       showsHorizontalScrollIndicator={false}>
       <View style={styles.imageContainer}>
-        <Image source={AppImages.imgLogo} style={styles.imgStyle} />
+        <Image
+          source={AppImages.imgLogo}
+          style={styles.imgStyle}
+          resizeMode="contain"
+        />
       </View>
 
       <Text style={styles.sigInStyles}>{AppStrings.sigIn}</Text>
@@ -140,12 +145,6 @@ const LoginScreen = () => {
           </Text>
         </TouchableOpacity>
       </View>
-
-      {/* <LoaderComponent
-        isLoading={listOfCustomerLoading}
-        color={AppColors.secondary}
-        size={45}
-      /> */}
     </ScrollView>
   );
 };
@@ -155,34 +154,30 @@ export default LoginScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.white,
-    padding: 20,
+    padding: width * 0.05,
   },
   imageContainer: {
     justifyContent: 'center',
     alignItems: 'center',
   },
   imgStyle: {
-    height: 280,
-    width: 280,
+    height: height * 0.35,
+    width: width * 0.7,
   },
   sigInStyles: {
     color: AppColors.secondary,
-    fontSize: 24,
+    fontSize: height * 0.03,
     letterSpacing: 0.5,
     bottom: 28,
-    // fontFamily: AppFonts.Bold,
     fontWeight: '600',
   },
   fieldTextStyle: {
-    fontSize: 14,
-    color: AppColors.black,
-    fontFamily: AppFonts.Regular,
+    fontSize: width * 0.04,
     letterSpacing: 0.5,
   },
   emailBoxStyle: {
     backgroundColor: AppColors.lightBlue,
-    width: 320,
+    width: width * 0.9,
     borderRadius: 10,
     flexDirection: 'row',
     paddingHorizontal: 15,
@@ -193,39 +188,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     color: AppColors.black,
   },
-  iconStyle: {
-    width: 20,
-    height: 20,
-  },
   errorText: {
     color: AppColors.red,
-  },
-  errorText: {
-    color: AppColors.red,
-    fontFamily: AppFonts.Regular,
     fontWeight: '400',
     marginTop: 5,
   },
-
   btnStyle: {
-    width: 320,
+    width: width * 0.9,
     borderRadius: 10,
     backgroundColor: AppColors.secondary,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 5,
   },
-
   btnText: {
     color: AppColors.white,
-    fontSize: 20,
+    fontSize: width * 0.05,
     fontWeight: '700',
     textAlign: 'center',
   },
   textStyle: {
-    color: AppColors.black,
-    fontSize: 15,
-    fontFamily: AppFonts.Regular,
+    fontSize: width * 0.04,
     letterSpacing: 0.6,
   },
 });

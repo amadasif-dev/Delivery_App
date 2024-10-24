@@ -33,5 +33,6 @@ const AppStrings = {
   statistics: 'Statistics',
   overview: 'Overview',
   invoiceDetails: 'Invoice Details ',
+  confirmBtn: 'Confirm',
 };
 export default AppStrings;
