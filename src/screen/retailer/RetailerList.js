@@ -6,26 +6,23 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import AppColors from '../../theme/AppColors';
 import AppIcons from '../../constants/AppIcons';
 import {useNavigation} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
-import {fetchListOfCustomerAsync} from '../../redux/customerAction/action';
-import LoaderComponent from '../../components/LoaderComponent';
-import GoogleMapComponent from '../googleMap/googleMapComponent';
-import AppRouts from '../../constants/AppRouts';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const {width, height} = Dimensions.get('window');
 
 const RetailerList = () => {
   const navigation = useNavigation();
   const dispatch = useDispatch();
+  const [isData, setIsData] = useState({});
   const theme = useSelector(state => state.themeReducer);
-  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
-    useSelector(state => state.customerReducers);
+
   useEffect(() => {
-    dispatch(fetchListOfCustomerAsync());
+    customerData();
   }, []);
 
   const handleRetailerDetails = items => {
@@ -34,12 +31,26 @@ const RetailerList = () => {
       navigation.navigate('TopTab', {
         screen: 'SaleOrderScreen',
         params: {
-          screen: 'OpenInvoice',
-          params: items,
+          items,
         },
       });
     } catch (error) {
       console.log('error', error);
+    }
+  };
+
+  const customerData = async () => {
+    try {
+      const cachedData = await AsyncStorage.getItem('customerData');
+      if (cachedData) {
+        const parsedData = JSON.parse(cachedData);
+        setIsData(parsedData);
+        console.log('customerData:', parsedData);
+      } else {
+        console.log('No cached customer data available.');
+      }
+    } catch (error) {
+      console.error('Failed to load customer data:', error);
     }
   };
 
@@ -50,9 +61,7 @@ const RetailerList = () => {
         onPress={() => handleRetailerDetails({item})}>
         <View style={{flexDirection: 'row'}}>
           <View style={{flex: 1}}>
-            <Text style={[styles.cardText]}>
-              {item.customer_name}
-            </Text>
+            <Text style={[styles.cardText]}>{item.customer_name}</Text>
             <View
               style={{
                 flexDirection: 'row',
@@ -72,7 +81,7 @@ const RetailerList = () => {
                 Location: {item.address.street}
               </Text>
               <View style={{paddingRight: 15}}>
-                <AppIcons.icArrowRight />
+                <AppIcons.icArrowRightBlack />
               </View>
             </View>
             <Text
@@ -98,7 +107,7 @@ const RetailerList = () => {
         Retailers List{' '}
       </Text>
       <FlatList
-        data={listOfCustomer}
+        data={isData?.customers}
         renderItem={renderItems}
         keyExtractor={item => item.customer_id.toString()}
         showsHorizontalScrollIndicator={false}
@@ -107,12 +116,6 @@ const RetailerList = () => {
             <Text style={styles.emptyText}>No Retailer List Found</Text>
           </View>
         }
-      />
-
-      <LoaderComponent
-        isLoading={listOfCustomerLoading}
-        color={AppColors.secondary}
-        size={45}
       />
     </View>
   );

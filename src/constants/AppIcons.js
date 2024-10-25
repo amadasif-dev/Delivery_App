@@ -37,8 +37,12 @@ import icPlus from '../assets/icons/icPlus.svg';
 import icMinus from '../assets/icons/icMinus.svg';
 import custProfile from '../assets/icons/custProfile.svg';
 import icRFS from '../assets/icons/icRFS.svg';
+import icLogout from '../assets/icons/icLogout.svg';
+import icLogoutUnactive from '../assets/icons/icLogoutUnactive.svg';
 
 const AppIcons = {
+  icLogoutUnactive,
+  icLogout,
   custProfile,
   icPlus,
   icMinus,

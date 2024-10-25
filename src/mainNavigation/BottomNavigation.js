@@ -21,8 +21,7 @@ const BottomNavigation = () => {
           backgroundColor: AppColors.secondary,
           height: 80,
           justifyContent: 'center',
-          borderTopLeftRadius: 10,
-          borderTopRightRadius: 10,
+   
         },
         tabBarShowLabel: false,
       }}>
@@ -37,14 +36,14 @@ const BottomNavigation = () => {
           tabBarIcon: ({focused}) =>
             focused ? (
               <AppIcons.icDashboard
-                width={30}
-                height={32}
+                width={35}
+                height={35}
                 color={theme.textColor}
               />
             ) : (
               <AppIcons.icDashboardUnactive
-                width={30}
-                height={32}
+                width={35}
+                height={35}
                 color={AppColors.black}
               />
             ),

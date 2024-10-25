@@ -45,11 +45,7 @@ const Settings = () => {
           <TouchableOpacity>
             <Text style={[styles.cardText]}>{item.title}</Text>
           </TouchableOpacity>
-          {theme.mode === 'light' ? (
-            <AppIcons.icArrowRightBlack />
-          ) : (
-            <AppIcons.icArrowRightBlack />
-          )}
+          <AppIcons.icArrowRightBlack />
         </View>
       </TouchableOpacity>
     );

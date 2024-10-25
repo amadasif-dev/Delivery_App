@@ -16,28 +16,13 @@ const CustomDrawer = props => {
       <DrawerContentScrollView
         {...props}
         contentContainerStyle={styles.contentContainerStyle}>
-        <View
-          style={[
-            styles.backgroundStyle,
-            {backgroundColor: theme.cardBoxColor},
-          ]}>
+        <View style={[styles.backgroundStyle]}>
           <AppIcons.custProfile width={60} height={60} />
           <View style={{paddingHorizontal: 10, marginTop: 5}}>
-            <Text style={[styles.textStyle, {color: theme.textColor}]}>
-              Test
-            </Text>
-            <Text style={{color: AppColors.black}}>test@test.com</Text>
+            <Text style={[styles.textStyle]}>Test</Text>
+            <Text style={{color: 'gray'}}>test@test.com</Text>
           </View>
         </View>
-        <View
-          style={{
-            backgroundColor: theme.cardBoxColor,
-            borderWidth: 0.5,
-            margin: 15,
-            borderRadius: 10,
-            paddingVertical: 0.5,
-          }}
-        />
         <View
           style={[
             styles.drawerItemListStyle,
@@ -62,17 +47,11 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.whiteTwo,
     borderRadius: 10,
     paddingVertical: 15,
-    paddingHorizontal: 15,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.5,
-    shadowColor: AppColors.white,
     elevation: 3,
     borderColor: AppColors.black,
-    borderWidth: 1,
     marginRight: 10,
     marginTop: 10,
     flexDirection: 'row',
-    left: 5,
   },
   imgProfileStyle: {
     marginHorizontal: 25,
@@ -84,5 +63,6 @@ const styles = StyleSheet.create({
   drawerItemListStyle: {
     backgroundColor: AppColors.white,
     borderRadius: 10,
+    marginTop: 15,
   },
 });

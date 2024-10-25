@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 const SaleOrderscreen = () => {
   const route = useRoute();
   console.log('SaleOrderScreen route', route);
-  const items = route.params?.params?.item || {};
+  const items = route.params?.items?.item || {};
   console.log('SaleOrderScreen items:', items);
 
   const navigation = useNavigation();
@@ -18,18 +18,12 @@ const SaleOrderscreen = () => {
   const handleNavigation = async items => {
     try {
       navigation.navigate('InvoiceScreen', {items});
-      // await AsyncStorage.setItem('items', JSON.stringify(items));
-      // console.log('Items saved successfully');
-
-      // const storedData = await AsyncStorage.getItem('items');
-      // const parsedStoredData = JSON.parse(storedData);
-      // console.log('Stored items in AsyncStorage:', parsedStoredData);
     } catch (error) {
       console.log('error', error);
     }
   };
   return (
-    <View style={[styles.container,{backgroundColor: theme.backgroundColor}]}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       {items.sale_order && items.sale_order.length > 0 ? (
         items.sale_order.map(x => {
           return (

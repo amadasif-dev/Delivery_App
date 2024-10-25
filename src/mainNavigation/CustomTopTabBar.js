@@ -1,12 +1,12 @@
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import AppColors from '../theme/AppColors';
-import { useDispatch, useSelector } from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 
 const CustomTabBar = ({state, descriptors}) => {
   const theme = useSelector(state => state.themeReducer);
   return (
-    <View style={[styles.container,{backgroundColor: theme.backgroundColor}]}>
+    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       {state.routes.map((route, index) => {
         const {options} = descriptors[route.key];
         const label = options.title || route.name;
@@ -29,7 +29,7 @@ const CustomTabBar = ({state, descriptors}) => {
         );
       })}
 
-      <View style={styles.line} />
+      <View style={[styles.line, {backgroundColor: theme.textColor}]} />
     </View>
   );
 };
