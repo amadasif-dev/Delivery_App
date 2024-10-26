@@ -23,48 +23,40 @@ const InvoiceScreen = () => {
   const theme = useSelector(state => state.themeReducer);
   const route = useRoute();
   const items = route.params?.items || [];
-  const [totalAmount, setTotalAmount] = useState();
+  const [totalAmount, setTotalAmount] = useState(0);
   const [count, setCount] = useState(1);
 
-  const handleAddItem = (id, unit_price, order_items) => {
+  const handleAddItem = item => {
     console.log(
       'Selected Item:',
-      id,
+      item.item_id,
       'Price:',
-      unit_price,
-      'Order Items:',
-      order_items,
+      item.unit_price,
+      'Quantity: ',
+      item.quantity,
     );
 
-    // Find the item in order_items that matches the given id
-    const updatedOrderItems = order_items.map(item => {
-      if (item.item_id === id) {
-        console.log('object', item);
-
-        // Update the quantity for the matching item
-        const newCount = item.quantity ? item.quantity + 1 : 1; // Increment quantity
-        const newTotalAmount = newCount * unit_price; // Calculate new total amount
-        console.log('Total Price:', newTotalAmount);
-
-        return {
-          ...item,
-          quantity: newCount, 
-          totalAmount: newTotalAmount, 
-        };
-      }
-      return item; 
-    });
-    // setOrderItems(updatedOrderItems);
-    setTotalAmount(
-      updatedOrderItems.reduce((sum, item) => sum + (item.totalAmount || 0), 0),
-    ); 
+    setCount((item.quantity = item.quantity + 1));
+    setTotalAmount(item.quantity * item.unit_price);
   };
 
-  const handleMinusItem = (id, unit_price) => {
-    if (count > 1) {
-      const newCount = count - 1;
-      setCount(newCount);
-      setTotalAmount(newCount * unit_price);
+  const handleMinusItem = item => {
+    if (item.quantity > 1) {
+      const newQuantity = item.quantity - 1;
+      setCount(newQuantity); // Update the count state
+
+      // Update item quantity and adjust the total amount
+      item.quantity = newQuantity;
+      setTotalAmount(prevTotalAmount => prevTotalAmount - item.unit_price);
+
+      console.log(
+        'Quantity:', 
+        newQuantity,
+        'Total Price:',
+        newQuantity * item.unit_price,
+      );
+    } else {
+      console.log('Quantity cannot be less than 1');
     }
   };
 
@@ -107,24 +99,22 @@ const InvoiceScreen = () => {
               <View style={[styles.dateCenter, {marginTop: 10}]}>
                 <Text style={styles.subTitleTextStyle}>{x.product_name}</Text>
                 <Text style={styles.subTitleTextStyle}>
-                  $ {count === 1 ? x.unit_price : totalAmount}
+                  $ {x.quantity * x.unit_price}
                 </Text>
               </View>
               <View style={[styles.dateCenter]}>
                 <Text style={styles.normalTextStyle}>Quantity</Text>
                 <TouchableOpacity
                   style={{marginLeft: 48}}
-                  onPress={() =>
-                    handleAddItem(x.item_id, x.unit_price, item.order_items)
-                  }>
+                  onPress={() => handleAddItem(x)}>
                   <AppIcons.icPlus />
                 </TouchableOpacity>
                 <Text style={{color: AppColors.black, fontSize: 15}}>
-                  {count}
+                  {x.quantity}
                 </Text>
                 <TouchableOpacity
                   style={{marginRight: 48}}
-                  onPress={() => handleMinusItem(x.item_id, x.unit_price)}>
+                  onPress={() => handleMinusItem(x)}>
                   <AppIcons.icMinus />
                 </TouchableOpacity>
               </View>
@@ -159,7 +149,7 @@ const InvoiceScreen = () => {
         <View style={[styles.dateCenter, {marginTop: 26}]}>
           <Text style={[styles.subTitleTextStyle, {fontSize: 20}]}>Total </Text>
           <Text style={[styles.subTitleTextStyle, {fontSize: 20}]}>
-            $ {item.total_amount}
+            $ {item.total_amount + totalAmount}
           </Text>
         </View>
       </View>
