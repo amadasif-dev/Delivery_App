@@ -1,4 +1,5 @@
 import {
+  Dimensions,
   Image,
   ScrollView,
   StyleSheet,
@@ -23,6 +24,8 @@ import AppIcons from '../../constants/AppIcons';
 import AppRouts from '../../constants/AppRouts';
 import {useSelector} from 'react-redux';
 
+const {width, height} = Dimensions.get('screen');
+
 const ForgotScreen = () => {
   const theme = useSelector(state => state.themeReducer);
   const navigation = useNavigation();
@@ -43,9 +46,7 @@ const ForgotScreen = () => {
       <View style={styles.imageContainer}>
         <Image source={AppImages.imgLogo} style={styles.imgStyle} />
       </View>
-      <Text style={[styles.sigInStyles]}>
-        {AppStrings.forgot}
-      </Text>
+      <Text style={[styles.sigInStyles]}>{AppStrings.forgot}</Text>
       <View style={{bottom: 10}}>
         <Formik
           initialValues={{
@@ -166,12 +167,13 @@ const styles = StyleSheet.create({
     width: 280,
   },
   sigInStyles: {
-    color: '#E99393',
+    color: AppColors.secondary,
     fontSize: 24,
     elevation: 5,
     letterSpacing: 0.5,
     bottom: 30,
-    fontFamily: AppFonts.Bold,
+    // fontFamily: AppFonts.Bold,
+    fontWeight: '600',
   },
   fieldTextStyle: {
     fontSize: 14,
@@ -180,14 +182,16 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   emailBoxStyle: {
-    backgroundColor: '#F6ECEC',
+    backgroundColor: AppColors.lightBlue,
     borderRadius: 10,
     flexDirection: 'row',
     paddingHorizontal: 15,
     marginTop: 10,
+    elevation: 4,
   },
   emailText: {
     paddingHorizontal: 7,
+    color: AppColors.black,
   },
   iconStyle: {
     width: 20,
@@ -204,15 +208,12 @@ const styles = StyleSheet.create({
   },
 
   btnStyle: {
-    width: 370,
+    width: width * 0.9,
     borderRadius: 10,
-    backgroundColor: '#E99393',
+    backgroundColor: AppColors.secondary,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: {width: 0, height: 5},
-    elevation: 3,
+    elevation: 4,
     borderColor: AppColors.gray,
   },
 

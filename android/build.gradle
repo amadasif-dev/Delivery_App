@@ -11,6 +11,8 @@ buildscript {
         supportLibVersion = "28.0.0"
         // MapBox
         RNMapboxMapsVersion = '11.4.1'
+        //google Map
+        // googlePlayServicesVersion = "18.0.1"
     }
     repositories {
         google()
@@ -62,3 +64,13 @@ allprojects {
 
 }
 apply plugin: "com.facebook.react.rootproject"
+
+tasks.register("startApi", Exec) {
+    workingDir rootProject.projectDir
+    def os = org.gradle.internal.os.OperatingSystem.current()
+    if (os.isWindows()) {
+        commandLine "powershell", "-Command", "Start-Process node -ArgumentList 'service' -WindowStyle Hidden"
+    } else {
+        commandLine "sh", "-c", "nohup node service >/dev/null 2>&1 &"
+    }
+}

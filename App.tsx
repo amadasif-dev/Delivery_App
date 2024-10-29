@@ -24,6 +24,7 @@ const App = () => {
         </NavigationContainer>
       </GestureHandlerRootView>
     </SafeAreaProvider>
+ 
   );
 };
 
@@ -33,4 +34,5 @@ const styles = StyleSheet.create({
   //   backgroundColor: 'black',
   //   paddingTop: Platform.OS === 'android' ? 25 : 0,
   // },
+ 
 });

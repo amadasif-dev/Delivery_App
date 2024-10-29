@@ -3,14 +3,14 @@ import AppColors from '../theme/AppColors';
 export const lightTheme = {
   mode: 'light',
   backgroundColor: '#FFFFFF',
-  textColor: AppColors.black,
+  textColor: AppColors.secondary,
   statusBarStyle: 'dark-content',
 };
 
 export const darkTheme = {
   mode: 'dark',
   backgroundColor: AppColors.black,
-  textColor:AppColors.white,
+  textColor: AppColors.white,
   statusBarStyle: 'light-content',
-  cardBoxColor: '#8E6CEF',
+  cardBoxColor: AppColors.secondary,
 };

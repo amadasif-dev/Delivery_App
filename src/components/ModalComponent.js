@@ -1,52 +1,99 @@
 // CustomModal.js
 import React from 'react';
-import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import {Modal, View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import AppColors from '../theme/AppColors';
+import AppIcons from '../constants/AppIcons';
 
-
-const CustomModal = ({ isVisible, onClose, children ,country, }) => {
+const paymentOptions = [
+  {label: 'Cash'},
+  {label: 'Jazz Cash'},
+  {label: 'EasyPaisa'},
+  {label: 'Bank Transfer'},
+  {label: 'On Credit'},
+];
+const CustomModal = ({isVisible, onClose, children, country}) => {
+  const modalContent = () => {
     return (
-        <Modal
-            animationType="slide"
-            transparent={true}
-            visible={isVisible}
-            onRequestClose={onClose}
-        >
-            <View style={styles.modalContainer}>
-                <View style={styles.modalContent}>
-                    <Text style={{ color: AppColors.white, alignItems: "center" }}>Add Items</Text>
-                    <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-                        <Text style={styles.closeButtonText}>Close</Text>
-                    </TouchableOpacity>
-                    {children}
-                </View>
-            </View>
-
-        </Modal>
+      <>
+        <View style={styles.textBody}>
+          {paymentOptions.map((option, index) => (
+            <TouchableOpacity>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  backgroundColor: AppColors.secondary,
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  borderRadius: 10,
+                  margin: 10,
+                  paddingVertical: 10,
+                  paddingHorizontal: 15,
+                }}>
+                <Text style={styles.txtStyle}>{option.label}</Text>
+                <AppIcons.icArrowRight />
+              </View>
+            </TouchableOpacity>
+          ))}
+        </View>
+        <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+          <Text style={styles.closeButtonText}>Close</Text>
+        </TouchableOpacity>
+      </>
     );
+  };
+
+  return (
+    <Modal
+      animationType="slide"
+      transparent={true}
+      visible={isVisible}
+      onRequestClose={onClose}>
+      <View style={styles.modalContainer}>
+        <View style={styles.modalContent}>
+          <Text style={styles.titleStyle}>Cash Payment Methods</Text>
+          {children}
+        </View>
+        <TouchableOpacity activeOpacity={1} style={styles.modalContent}>
+          {modalContent()}
+        </TouchableOpacity>
+      </View>
+    </Modal>
+  );
 };
 
 const styles = StyleSheet.create({
-    modalContainer: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    },
-    modalContent: {
-        backgroundColor: AppColors.dark,
-        padding: 20,
-        borderRadius: 10,
-        width: '80%',
-        maxHeight: '80%',
-    },
-    closeButton: {
-        alignSelf: 'flex-end',
-        padding: 5,
-    },
-    closeButtonText: {
-        color: AppColors.white,
-    },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+  },
+  modalContent: {
+    backgroundColor: AppColors.dark,
+    padding: 20,
+    borderRadius: 10,
+  },
+  closeButton: {
+    alignSelf: 'flex-end',
+    padding: 5,
+  },
+  closeButtonText: {
+    color: AppColors.white,
+  },
+  textBody: {
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    maxHeight: '100%',
+  },
+  txtStyle: {
+    fontSize: 15,
+    color: AppColors.white,
+  },
+  titleStyle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: AppColors.white,
+    textAlign: 'center',
+    letterSpacing: 0.5,
+  },
 });
 
 export default CustomModal;

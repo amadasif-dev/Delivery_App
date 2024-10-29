@@ -80,6 +80,7 @@ const DrawerNavigation = () => {
         }}
       />
       <Drawer.Screen
+      
         name={AppRouts.logout}
         component={Logout}
         options={{
@@ -87,13 +88,13 @@ const DrawerNavigation = () => {
           headerTitleStyle: {fontWeight: 'bold'},
           drawerIcon: ({focused}) =>
             focused ? (
-              <AppIcons.icDashboard
+              <AppIcons.icLogout
                 width={40}
                 height={40}
                 color={theme.textColor}
               />
             ) : (
-              <AppIcons.icDashboardUnactive
+              <AppIcons.icLogoutUnactive
                 width={40}
                 height={40}
                 color={AppColors.black}

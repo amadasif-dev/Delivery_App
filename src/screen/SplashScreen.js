@@ -35,7 +35,8 @@ const SplashScreen = () => {
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       <View style={{marginTop: '35%'}} />
       <View style={styles.body}>
-        <Image source={AppImages.imgLogo} style={styles.imgStyle} />
+        <Image source={AppImages.imgLogo} style={styles.imgStyle}
+        resizeMode='contain' />
       </View>
       <StatusBar
         animated={true}

@@ -12,7 +12,7 @@ const AppColors = {
   boxColor: 'rgba(0, 0, 0, 0.03)',
   textbox: '#AF94F9',
   textColor: '#DD8181',
-  secondary: '#E99393',
-  lightPink: '#F6ECEC',
+  secondary: '#3167B2',
+  lightBlue: '#E9EFF9',
 };
 export default AppColors;

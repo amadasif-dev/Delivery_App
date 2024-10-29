@@ -3,7 +3,7 @@ import {Text, TouchableOpacity, View, StyleSheet} from 'react-native';
 import AppColors from '../theme/AppColors';
 
 export const ButtonTypes = props => {
-  const {text, icon, onPress, style, btnLabelStyle} = props;
+  const {text, icon, onPress, style, btnLabelStyle, subtext} = props;
   return (
     <View style={styles.container}>
       <TouchableOpacity
@@ -11,15 +11,22 @@ export const ButtonTypes = props => {
         onPress={onPress}
         style={[styles.button, styles.buttonText, style && {...style}]}>
         {icon && <props.icon />}
-
-        <Text
-          style={
-            btnLabelStyle !== undefined
-              ? [styles.buttonText, btnLabelStyle]
-              : [styles.buttonText, {...btnLabelStyle}]
-          }>
-          {text}
-        </Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          }}>
+          <Text
+            style={
+              btnLabelStyle !== undefined
+                ? [styles.buttonText, btnLabelStyle]
+                : [styles.buttonText, {...btnLabelStyle}]
+            }>
+            {text}
+          </Text>
+          <Text style={{fontSize: 14, fontWeight: '600'}}>{subtext}</Text>
+        </View>
       </TouchableOpacity>
     </View>
   );
@@ -37,9 +44,9 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     padding: 10,
     elevation: 5,
-    shadowOpacity: 0.5,
     flexDirection: 'row',
-    shadowRadius: AppColors.darkPurple,
+    // justifyContent: 'space-between',
+    alignItems: 'center',
     elevation: 2,
   },
   buttonText: {
