@@ -12,6 +12,7 @@ import AppIcons from '../../constants/AppIcons';
 import {useNavigation} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import BackButtonScreenComponent from '../../components/BackButtonComponent';
 
 const {width, height} = Dimensions.get('window');
 
@@ -103,9 +104,12 @@ const RetailerList = () => {
   };
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
-      <Text style={[styles.RetailersStyle, {color: theme.textColor}]}>
-        Retailers List{' '}
-      </Text>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <BackButtonScreenComponent />
+        <Text style={[styles.RetailersStyle, {color: theme.textColor}]}>
+          Retailers List{' '}
+        </Text>
+      </View>
       <FlatList
         data={isData?.customers}
         renderItem={renderItems}
@@ -151,8 +155,9 @@ const styles = StyleSheet.create({
   RetailersStyle: {
     fontWeight: '600',
     color: AppColors.secondary,
-    fontSize: 25,
+    fontSize: 20,
     letterSpacing: 0.5,
+    paddingHorizontal: 10,
   },
   emptyText: {
     color: AppColors.black,

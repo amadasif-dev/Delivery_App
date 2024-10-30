@@ -63,8 +63,8 @@ const Settings = () => {
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <Text style={[styles.cardText]}>Change Theme</Text>
           <Switch
-            trackColor={{false: AppColors.white, true: AppColors.secondary}}
-            thumbColor={isEnabled ? AppColors.black : AppColors.black}
+            trackColor={{false: AppColors.secondary, true: AppColors.secondary}}
+            thumbColor={isEnabled ? AppColors.white : AppColors.black}
             ios_backgroundColor={AppColors.red}
             onValueChange={toggleSwitch}
             value={isEnabled}
@@ -78,25 +78,21 @@ const Settings = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.whiteTwo,
+    backgroundColor: AppColors.white,
     padding: 24,
   },
   bodyContainer: {
-    backgroundColor: AppColors.white,
-    borderRadius: 24,
+    backgroundColor: AppColors.lightBlue,
+    borderRadius: 10,
     marginTop: 10,
     paddingVertical: 20,
     paddingHorizontal: 15,
-    shadowOffset: {width: 10, height: 2},
-    shadowColor: AppColors.whiteTwo,
-    shadowOpacity: 3,
-    elevation: 4,
-    borderColor: AppColors.gray,
-    borderWidth: 1,
+    elevation: 3,
   },
   cardText: {
     fontSize: 15,
     fontWeight: '800',
+    color: AppColors.black,
   },
 });
 export default Settings;

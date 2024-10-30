@@ -50,9 +50,7 @@ const DashboardScreen = () => {
           </TouchableOpacity>
 
           <TouchableOpacity>
-            <View style={styles.notificationIcon}>
-              <AppIcons.icNotification width={30} height={30} />
-            </View>
+            <AppIcons.icNotification width={50} height={50} />
           </TouchableOpacity>
         </View>
         <Text style={[styles.newTextStyle, {color: theme.textColor}]}>
@@ -143,7 +141,7 @@ const styles = StyleSheet.create({
   },
   newTextStyle: {
     color: AppColors.secondary,
-    fontSize: 25,
+    fontSize: 20,
     letterSpacing: 0.5,
     marginTop: 15,
     fontWeight: '600',
@@ -244,9 +242,8 @@ const styles = StyleSheet.create({
     elevation: 5,
     borderRadius: 10,
   },
-  notificationIcon:{
-  backgroundColor:AppColors.secondary,
-  borderRadius:10,
-
-  }
+  notificationIcon: {
+    backgroundColor: AppColors.secondary,
+    borderRadius: 10,
+  },
 });

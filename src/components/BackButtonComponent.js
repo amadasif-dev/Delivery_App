@@ -16,13 +16,7 @@ const BackButtonScreenComponent = props => {
             alignItems: 'center',
             position: 'absolute',
           }}>
-          <View
-            style={{
-              paddingHorizontal: 12,
-              top: 12,
-            }}>
-            <AppIcons.icArrowLeft />
-          </View>
+          <AppIcons.icArrowLeft />
         </View>
       </View>
     </TouchableOpacity>
@@ -31,12 +25,13 @@ const BackButtonScreenComponent = props => {
 
 const styles = StyleSheet.create({
   circle: {
-    borderRadius: 100,
-    borderWidth: 0.2,
-    backgroundColor: AppColors.white,
-    width: 40,
-    height: 40,
+    borderRadius: 10,
+    backgroundColor: AppColors.secondary,
+    width: 25,
+    height: 25,
     position: 'relative',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 export default BackButtonScreenComponent;

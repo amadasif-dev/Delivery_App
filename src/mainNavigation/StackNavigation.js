@@ -9,6 +9,7 @@ import TopTabNavigation from './TopTabNavigation';
 import ForgotScreen from '../screen/authScreens/forgotScreen';
 import MapScreen from '../screen/MapScreen';
 import InvoiceScreen from '../screen/retailer/InvoiceScreen';
+import OpenInvoiceList from '../screen/retailer/OpenInvoiceList';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,6 +25,7 @@ const StackNavigation = () => {
       <Stack.Screen name="InvoiceScreen" component={InvoiceScreen} />
       <Stack.Screen name={'TopTab'} component={TopTabNavigation} />
       <Stack.Screen name={AppRouts.dashboard} component={DrawerNavigation} />
+      <Stack.Screen name={'OpenInvoiceList'} component={OpenInvoiceList} />
     </Stack.Navigator>
   );
 };

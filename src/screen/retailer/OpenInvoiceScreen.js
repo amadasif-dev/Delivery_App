@@ -3,61 +3,82 @@ import React, {useEffect} from 'react';
 import AppColors from '../../theme/AppColors';
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {AppFonts} from '../../constants/fontsFamily';
-import {useDispatch, useSelector} from 'react-redux';
-import {fetchListOfCustomerAsync} from '../../redux/customerAction/action';
-import LoaderComponent from '../../components/LoaderComponent';
+import {useSelector} from 'react-redux';
 
 const OpenInvoiceScreen = () => {
   const route = useRoute();
-  console.log('Open Invoice route', route.params);
-  // const items = route.params?.items || {};
-  // console.log('Open Invoice items:', items);
+  console.log('Open Invoice route', route?.params?.items?.item);
+  const items = route.params?.items?.item || {};
 
   const navigation = useNavigation();
-  const dispatch = useDispatch();
   const theme = useSelector(state => state.themeReducer);
-  const {listOfCustomer, listOfCustomerLoading, listOfCustomerError} =
-    useSelector(state => state.customerReducers);
-  useEffect(() => {
-    dispatch(fetchListOfCustomerAsync());
-  }, [dispatch]);
 
-  // const handleRetailerDetails = items => {
-  //   console.log('items', items);
-  //   try {
-  //     navigation.navigate('TopTab', {
-  //       screen: 'SaleOrderScreen',
-  //       params: items,
-  //     });
-  //   } catch (error) {
-  //     console.log('error', error);
-  //   }
-  // };
-
-  const renderItems = ({item}) => {
-    return <View></View>;
+  const handleNavigation = async items => {
+    try {
+      navigation.navigate('OpenInvoiceList', {items});
+    } catch (error) {
+      console.log('error', error);
+    }
   };
+
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
-      <View style={{bottom: 30}}>
-        <FlatList
-          data={listOfCustomer}
-          renderItem={renderItems}
-          keyExtractor={item => item.customer_id.toString()}
-          showsHorizontalScrollIndicator={false}
-          ListEmptyComponent={
+      {items?.open_invoices && items.open_invoices?.length > 0 ? (
+        items.open_invoices.map(x => {
+          return (
             <View style={styles.bodyContainer}>
-              <Text style={styles.emptyText}>No Open Invoices Found</Text>
+              <TouchableOpacity
+                onPress={() => handleNavigation(items)}
+                key={x.customer_id}>
+                <View key={x.customer_id} />
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text style={[styles.textStyle]}>{x.customer.name}</Text>
+                  <Text style={[styles.textStyle, {fontWeight: 'normal'}]}>
+                    Total Amount
+                  </Text>
+                </View>
+                <Text
+                  style={[
+                    styles.textStyle,
+                    {color: AppColors.gray, fontWeight: 'normal'},
+                  ]}>
+                  Invoice No: {x.inv_id}
+                </Text>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text
+                    style={[
+                      styles.textStyle,
+                      {color: AppColors.gray, fontWeight: 'normal'},
+                    ]}>
+                    Date: {x.order_date}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.textStyle,
+                      {color: AppColors.gray, marginRight: 5},
+                    ]}>
+                    PKR: {x.total_amount}
+                  </Text>
+                </View>
+              </TouchableOpacity>
             </View>
-          }
-        />
-      </View>
-
-      <LoaderComponent
-        isLoading={listOfCustomerLoading}
-        color={AppColors.secondary}
-        size={45}
-      />
+          );
+        })
+      ) : (
+        <View style={[styles.bodyContainer, {marginTop: 40}]}>
+          <Text style={[styles.textStyle, {color: AppColors.black}]}>
+            No orders found.
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -76,17 +97,13 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   bodyContainer: {
-    backgroundColor: AppColors.lightPink,
+    backgroundColor: AppColors.lightBlue,
     borderRadius: 10,
-    marginTop: 15,
-    justifyContent: 'center',
-    paddingVertical: 15,
+    paddingVertical: 10,
     paddingHorizontal: 20,
-    elevation: 4,
-    shadowColor: AppColors.black,
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
+    elevation: 3,
+    marginTop: 10,
+    overflow: 'hidden',
   },
   RetailersStyle: {
     fontWeight: 'bold',

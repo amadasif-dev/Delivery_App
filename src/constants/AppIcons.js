@@ -26,7 +26,7 @@ import icTotalWhite from '../assets/icons/icTotalWhite.svg';
 import icPriceWhite from '../assets/icons/icPriceWhite.svg';
 import icDatewhite from '../assets/icons/icDatewhite.svg';
 import icPassword from '../assets/icons/icPassword.svg';
-import icNotification from '../assets/icons/icNotification.svg';
+import icNotification from '../assets/icons/IcNotification.svg';
 import icRVS from '../assets/icons/icRVS.svg';
 import icRC from '../assets/icons/icRC.svg';
 import icTC from '../assets/icons/icTC.svg';
@@ -39,8 +39,10 @@ import custProfile from '../assets/icons/custProfile.svg';
 import icRFS from '../assets/icons/icRFS.svg';
 import icLogout from '../assets/icons/icLogout.svg';
 import icLogoutUnactive from '../assets/icons/icLogoutUnactive.svg';
+import icCancel from '../assets/icons/icCancel.svg';
 
 const AppIcons = {
+  icCancel,
   icLogoutUnactive,
   icLogout,
   custProfile,

@@ -44,7 +44,7 @@ const MapBoxComponent = props => {
 
   useEffect(() => {
     try {
-      dispatch(fetchListOfCustomerAsync());
+      // dispatch(fetchListOfCustomerAsync());
       if (currentLocation.length > 0) {
         console.log('Current Location updated:', currentLocation);
       }
@@ -177,11 +177,11 @@ const MapBoxComponent = props => {
           }}
         />
       </MapView>
-      <LoaderComponent
+      {/* <LoaderComponent
         isLoading={listOfCustomerLoading}
         color={AppColors.secondary}
         size={45}
-      />
+      /> */}
     </View>
   );
 };

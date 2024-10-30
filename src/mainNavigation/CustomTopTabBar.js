@@ -1,10 +1,13 @@
 import React from 'react';
 import {View, TouchableOpacity, Text, StyleSheet} from 'react-native';
 import AppColors from '../theme/AppColors';
-import {useDispatch, useSelector} from 'react-redux';
+import {useSelector} from 'react-redux';
+import {useNavigation} from '@react-navigation/native';
 
 const CustomTabBar = ({state, descriptors}) => {
+  const navigation = useNavigation();
   const theme = useSelector(state => state.themeReducer);
+
   return (
     <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
       {state.routes.map((route, index) => {
@@ -13,18 +16,32 @@ const CustomTabBar = ({state, descriptors}) => {
 
         return (
           <View key={route.key} style={styles.tabItem}>
-            <Text
+            <TouchableOpacity
+              onPress={() => {
+                const currentRoute = state.routes[state.index];
+                const params = currentRoute.params || {};
+
+                navigation.navigate(route.name, params);
+              }}
               style={[
-                styles.tabText,
+                styles.tabButton,
                 {
-                  color:
+                  backgroundColor:
                     state.index === index
                       ? AppColors.secondary
-                      : AppColors.gray,
+                      : AppColors.white,
                 },
               ]}>
-              {label}
-            </Text>
+              <Text
+                style={[
+                  styles.tabText,
+                  {
+                    color: state.index === index ? 'white' : AppColors.gray,
+                  },
+                ]}>
+                {label}
+              </Text>
+            </TouchableOpacity>
           </View>
         );
       })}
@@ -38,28 +55,33 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: AppColors.white,
     paddingBottom: 10,
-    marginTop: 40,
+    borderRadius: 9,
+    overflow: 'hidden',
+    marginHorizontal: 10,
+    marginTop: 10,
   },
-  tab: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
+  tabButton: {
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 5,
   },
-  textStyle: {
+  tabText: {
     fontSize: 15,
-    fontWeight: '400',
+    fontWeight: '500',
+    textAlign: 'center',
   },
   line: {
     position: 'absolute',
     bottom: 0,
-    left: 40,
-    right: 40,
+    left: 30,
+    right: 30,
     height: 1,
     backgroundColor: 'black',
-    justifyContent: 'center',
-    alignItems: 'center',
+  },
+  tabItem: {
+    paddingVertical: 10,
+    borderRadius: 10,
   },
 });
 

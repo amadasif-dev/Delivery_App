@@ -178,11 +178,11 @@ const GoogleMapComponent = props => {
       </MapView>
 
       {/* Show loader when fetching customers */}
-      <LoaderComponent
+      {/* <LoaderComponent
         isLoading={listOfCustomerLoading}
         color={AppColors.secondary}
         size={45}
-      />
+      /> */}
     </View>
   );
 };

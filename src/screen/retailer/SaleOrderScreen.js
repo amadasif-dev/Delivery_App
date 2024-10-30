@@ -8,9 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const SaleOrderscreen = () => {
   const route = useRoute();
-  console.log('SaleOrderScreen route', route);
   const items = route.params?.items?.item || {};
-  console.log('SaleOrderScreen items:', items);
 
   const navigation = useNavigation();
   const theme = useSelector(state => state.themeReducer);
@@ -27,10 +25,11 @@ const SaleOrderscreen = () => {
       {items.sale_order && items.sale_order.length > 0 ? (
         items.sale_order.map(x => {
           return (
-            <TouchableOpacity
-              onPress={() => handleNavigation(items)}
-              key={x.customer_id}>
-              <View style={styles.bodyContainer}>
+            <View style={styles.bodyContainer}>
+              <TouchableOpacity
+                onPress={() => handleNavigation(items)}
+                key={x.customer_id}>
+                <View key={x.customer_id} />
                 <View
                   style={{
                     flexDirection: 'row',
@@ -63,17 +62,17 @@ const SaleOrderscreen = () => {
                   <Text
                     style={[
                       styles.textStyle,
-                      {color: AppColors.gray, marginRight: 20},
+                      {color: AppColors.gray, marginRight: 5},
                     ]}>
-                    {x.total_amount}
+                    PKR: {x.total_amount}
                   </Text>
                 </View>
-              </View>
-            </TouchableOpacity>
+              </TouchableOpacity>
+            </View>
           );
         })
       ) : (
-        <View style={styles.bodyContainer}>
+        <View style={[styles.bodyContainer, {marginTop: 40}]}>
           <Text style={[styles.textStyle, {color: AppColors.black}]}>
             No orders found.
           </Text>
@@ -89,6 +88,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: AppColors.white,
+    padding: 20,
   },
 
   textStyle: {
@@ -100,13 +100,10 @@ const styles = StyleSheet.create({
   bodyContainer: {
     backgroundColor: AppColors.lightBlue,
     borderRadius: 10,
-    justifyContent: 'center',
-    paddingVertical: 15,
+    paddingVertical: 10,
     paddingHorizontal: 20,
-    elevation: 5,
-    marginRight: 20,
-    marginLeft: 20,
-    marginTop: 20,
+    elevation: 3,
+    marginTop: 10,
     overflow: 'hidden',
   },
 });

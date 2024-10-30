@@ -36,7 +36,7 @@ const CustomModal = ({isVisible, onClose, children, country}) => {
           ))}
         </View>
         <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-          <Text style={styles.closeButtonText}>Close</Text>
+          <AppIcons.icCancel height={30} width={30} style={styles.icon} />
         </TouchableOpacity>
       </>
     );

@@ -74,3 +74,4 @@ android/app/release/
 # Mapbox API key
 
 MAPBOX_ACCESS_TOKEN.js
+config.bat

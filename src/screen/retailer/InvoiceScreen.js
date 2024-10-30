@@ -16,13 +16,18 @@ import AppIcons from '../../constants/AppIcons';
 import {ButtonTypes} from '../../components/ButtonComponent';
 import {useSelector} from 'react-redux';
 import CustomModal from '../../components/ModalComponent';
+import BottomDrawer from '../../components/BottomDrawerModal';
+import BackButtonScreenComponent from '../../components/BackButtonComponent';
 
 const InvoiceScreen = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isDrawerModalVisible, setIsDrawerModalVisible] = useState(false);
 
   const theme = useSelector(state => state.themeReducer);
   const route = useRoute();
   const items = route.params?.items || [];
+  // const selectItems = route.params?.orderItem || [];
+  // console.log('params: ', orderItem);
   const [totalAmount, setTotalAmount] = useState(0);
   const [count, setCount] = useState(1);
 
@@ -43,14 +48,13 @@ const InvoiceScreen = () => {
   const handleMinusItem = item => {
     if (item.quantity > 1) {
       const newQuantity = item.quantity - 1;
-      setCount(newQuantity); // Update the count state
+      setCount(newQuantity);
 
-      // Update item quantity and adjust the total amount
       item.quantity = newQuantity;
       setTotalAmount(prevTotalAmount => prevTotalAmount - item.unit_price);
 
       console.log(
-        'Quantity:', 
+        'Quantity:',
         newQuantity,
         'Total Price:',
         newQuantity * item.unit_price,
@@ -66,6 +70,14 @@ const InvoiceScreen = () => {
 
   const closeModal = () => {
     setIsModalVisible(false);
+  };
+
+  const drawerShowModal = () => {
+    setIsDrawerModalVisible(true);
+  };
+
+  const drawerCloseModal = () => {
+    setIsDrawerModalVisible(false);
   };
   const renderItems = ({item}) => {
     return (
@@ -96,13 +108,14 @@ const InvoiceScreen = () => {
         {item.order_items.map(x => {
           return (
             <View sty={{margin: 30}}>
+              <View key={x.item_id} />
               <View style={[styles.dateCenter, {marginTop: 10}]}>
                 <Text style={styles.subTitleTextStyle}>{x.product_name}</Text>
                 <Text style={styles.subTitleTextStyle}>
                   $ {x.quantity * x.unit_price}
                 </Text>
               </View>
-              <View style={[styles.dateCenter]}>
+              <View style={[styles.dateCenter, {marginTop: 10}]}>
                 <Text style={styles.normalTextStyle}>Quantity</Text>
                 <TouchableOpacity
                   style={{marginLeft: 48}}
@@ -127,7 +140,7 @@ const InvoiceScreen = () => {
             styles.dateCenter,
             {justifyContent: 'flex-start', marginTop: 10},
           ]}>
-          <TouchableOpacity onPress={() => {}}>
+          <TouchableOpacity onPress={drawerShowModal}>
             <AppIcons.icPlus />
           </TouchableOpacity>
           <Text style={[styles.subTitleTextStyle, {paddingHorizontal: 10}]}>
@@ -157,23 +170,26 @@ const InvoiceScreen = () => {
   };
 
   return (
-    <View style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        overScrollMode="never"
-        style={{marginBottom: 20}}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      overScrollMode="never"
+      style={[styles.container, {backgroundColor: theme.backgroundColor}]}>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <BackButtonScreenComponent />
         <Text style={[styles.textStyle, {color: theme.textColor}]}>
           {AppStrings.invoiceDetails}
         </Text>
-        <View style={styles.bodyContainer}>
-          <FlatList
-            data={items.sale_order}
-            ListEmptyComponent={'invoice '}
-            renderItem={renderItems}
-            showsHorizontalScrollIndicator={false}
-          />
-        </View>
-      </ScrollView>
+      </View>
+      <View style={styles.bodyContainer}>
+        <FlatList
+          data={items.sale_order}
+          ListEmptyComponent={'invoice '}
+          renderItem={renderItems}
+          showsHorizontalScrollIndicator={false}
+          scrollEnabled={false}
+          keyExtractor={item => item.customer_id}
+        />
+      </View>
       <View style={{marginTop: 20}}>
         <ButtonTypes
           style={styles.btnStyle}
@@ -183,7 +199,11 @@ const InvoiceScreen = () => {
         />
       </View>
       <CustomModal isVisible={isModalVisible} onClose={closeModal} />
-    </View>
+      <BottomDrawer
+        isVisible={isDrawerModalVisible}
+        onClose={drawerCloseModal}
+      />
+    </ScrollView>
   );
 };
 
@@ -197,10 +217,11 @@ const styles = StyleSheet.create({
   },
   textStyle: {
     color: AppColors.secondary,
-    fontSize: 25,
+    fontSize: 20,
     fontFamily: AppFonts.Bold,
-    fontWeight: 'bold',
+    fontWeight: '900',
     letterSpacing: 0.5,
+    paddingHorizontal: 10,
   },
   bodyContainer: {
     backgroundColor: AppColors.lightBlue,
@@ -208,8 +229,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingVertical: 15,
     paddingHorizontal: 20,
-    elevation: 5,
+    elevation: 3,
     marginTop: 20,
+    overflow: 'hidden',
   },
   nameTextStyle: {
     fontSize: 25,
